@@ -5,17 +5,18 @@ final class HomeTests: AppTestCase {
         XCTAssertTrue(app.staticTexts["Report. Connect. Protect."].waitForExistence(timeout: 5))
         capture("Home")
         openMenu()
-        XCTAssertFalse(app.buttons["Find Support"].exists)
+        XCTAssertFalse(app.buttons["Community Directory"].exists)
         app.buttons["Close menu"].tap()
         for (link, heading) in [
-            ("Resources", "Community directory"),
+            ("Directory", "Community directory"),
             ("Report", "Report an incident"),
             ("Log in", "Log in"),
-            ("Sign up", "Create an account")
+            ("Sign up", "Create an account"),
+            ("Privacy", "Privacy")
         ] {
             openMenu()
             XCTAssertFalse(app.buttons["Community"].exists)
-            if link == "Resources" { capture("Menu") }
+            if link == "Directory" { capture("Menu") }
             app.buttons[link].tap()
             XCTAssertTrue(app.staticTexts[heading].waitForExistence(timeout: 3))
             app.navigationBars.buttons.firstMatch.tap()
@@ -24,17 +25,17 @@ final class HomeTests: AppTestCase {
     }
 
     func testCardsFooterAndReturnHome() {
-        app.buttons["Show support and report options"].tap()
-        XCTAssertTrue(app.buttons["Show support and report options"].wait(
+        app.buttons["Show directory and report options"].tap()
+        XCTAssertTrue(app.buttons["Show directory and report options"].wait(
             for: \.isHittable, toEqual: false, timeout: 3
         ))
-        XCTAssertTrue(app.buttons["Find Support"].wait(for: \.isHittable, toEqual: true, timeout: 3))
+        XCTAssertTrue(app.buttons["Community Directory"].wait(for: \.isHittable, toEqual: true, timeout: 3))
         XCTAssertFalse(app.buttons["Make a report"].exists)
         capture("Actions")
         app.buttons["Report an Incident"].tap()
         XCTAssertTrue(app.staticTexts["Report an incident"].waitForExistence(timeout: 3))
         app.navigationBars.buttons.firstMatch.tap()
-        app.buttons["Find Support"].tap()
+        app.buttons["Community Directory"].tap()
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
         capture("Directory")
         app.navigationBars.buttons.firstMatch.tap()
@@ -45,14 +46,14 @@ final class HomeTests: AppTestCase {
         XCTAssertTrue(app.staticTexts["Privacy"].waitForExistence(timeout: 3))
         app.navigationBars.buttons.firstMatch.tap()
         app.buttons.matching(identifier: "Basirah home").firstMatch.tap()
-        XCTAssertTrue(app.buttons["Show support and report options"].wait(
+        XCTAssertTrue(app.buttons["Show directory and report options"].wait(
             for: \.isHittable, toEqual: true, timeout: 3
         ))
     }
 
     func testDirectoryBrowseAndSearch() {
         openCards()
-        app.buttons["Find Support"].tap()
+        app.buttons["Community Directory"].tap()
         XCTAssertTrue(app.staticTexts["58 listings"].waitForExistence(timeout: 3))
 
         let filter = app.buttons["Business type"]
@@ -92,7 +93,7 @@ final class HomeTests: AppTestCase {
 
     func testListingDetailAndSaved() {
         openCards()
-        app.buttons["Find Support"].tap()
+        app.buttons["Community Directory"].tap()
         XCTAssertTrue(app.buttons["Forno Flatbread Co."].waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["Save Forno Flatbread Co."].exists)
 
@@ -122,10 +123,10 @@ final class HomeTests: AppTestCase {
         try audit("Menu")
         app.buttons["Close menu"].tap()
         XCTAssertTrue(app.buttons["Open menu"].wait(for: \.isHittable, toEqual: true, timeout: 3))
-        app.buttons["Show support and report options"].tap()
-        XCTAssertTrue(app.buttons["Find Support"].wait(for: \.isHittable, toEqual: true, timeout: 3))
+        app.buttons["Show directory and report options"].tap()
+        XCTAssertTrue(app.buttons["Community Directory"].wait(for: \.isHittable, toEqual: true, timeout: 3))
         try audit("Cards")
-        app.buttons["Find Support"].tap()
+        app.buttons["Community Directory"].tap()
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
         try audit("Directory")
         app.buttons["Forno Flatbread Co."].tap()

@@ -10,7 +10,7 @@ final class LargeTextTests: AppTestCase {
         capture("Largest home")
         openMenu()
         capture("Largest menu")
-        app.buttons["Resources"].tap()
+        app.buttons["Directory"].tap()
 
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
         capture("Largest directory")

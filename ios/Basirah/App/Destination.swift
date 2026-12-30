@@ -1,14 +1,14 @@
 import SwiftUI
 
 enum Destination: String, Hashable {
-    case resources = "Resources"
+    case resources = "Directory"
     case report = "Report"
     case login = "Log in"
     case signup = "Sign up"
     case privacy = "Privacy"
 
     static func menu(for features: AppFeatures) -> [Self] {
-        [.resources] + (features.reporting ? [.report] : []) + (features.accounts ? [.login, .signup] : [])
+        [.resources] + (features.reporting ? [.report] : []) + (features.accounts ? [.login, .signup] : []) + [.privacy]
     }
 
     static func footer(for features: AppFeatures) -> [Self] {

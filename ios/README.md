@@ -8,7 +8,7 @@ A release build is a home screen, the community directory and a privacy page. It
 
 Reporting and accounts are built but not connected to the backend, so a release build leaves them out. `App/AppFeatures.swift` holds the two switches. A debug build shows everything; launch it with `-released-features` to see what a release build shows. To ship one of them, connect it, then turn its switch on in `AppFeatures.released`.
 
-The home screen leads with the community: Find Support is the first card and Resources the first menu and footer link. With reporting off, the Report card and links are not shown.
+The home screen leads with the community: Community Directory is the first card and Directory the first menu and footer link. Privacy is in both too. With reporting off, the Report card and links are not shown.
 
 ## Layout
 
@@ -31,7 +31,7 @@ The reference for the design is `frontend/src/app/page.tsx` and `components/home
 
 ## Directory
 
-Find Support and Resources open the Edmonton directory: businesses, health services and legal services. It reads `Basirah/Directory/directory.json`, which is generated from the web app's `frontend/src/data/community-directory.ts`.
+The Community Directory card and the Directory links open the Edmonton directory: businesses, health services and legal services. It reads `Basirah/Directory/directory.json`, which is generated from the web app's `frontend/src/data/community-directory.ts`.
 
 ### Who is listed
 
@@ -94,6 +94,8 @@ XCUITest still lists SwiftUI elements that are hidden from accessibility, so it 
 - **UI tests** (`BasirahUITests`): navigation, the directory, the report and account forms, an accessibility audit of each screen, sorting by distance with permission granted and refused, the release build's screens, and a pass through every screen at the largest text size.
 
 The UI tests reset the app's location permission before each test, and set the simulator's location to downtown Edmonton.
+
+The whole suite has passed on the smallest and largest screens iOS 26 runs on (iPhone SE 3rd generation and iPhone 17 Pro Max) as well as the iPhone 17. The accessibility audit skips the contrast of text that has scrolled under the top bar, because the system fades it there.
 
 ## Before submitting to the App Store
 

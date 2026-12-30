@@ -50,6 +50,7 @@ struct HomeView: View {
                             }
                         }
                         .scrollIndicators(.hidden)
+                        .ignoresSafeArea(edges: .bottom)
                     }
                 }
             }
@@ -146,7 +147,7 @@ private struct Hero: View {
                     .contentShape(Rectangle())
             }
             .padding(.bottom, 12)
-            .accessibilityLabel(features.reporting ? "Show support and report options" : "Show support options")
+            .accessibilityLabel(features.reporting ? "Show directory and report options" : "Show the directory card")
         }
         .frame(maxWidth: .infinity)
     }
