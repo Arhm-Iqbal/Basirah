@@ -56,7 +56,7 @@ The geocoding script sends new street addresses to Apple's geocoder and saves th
 
 Pick a category, narrow it by business type, discipline or practice area, or search across everything. The filters and search follow the same rules as `frontend/src/components/community-directory.tsx`. The filter is hidden for a category with fewer than eight listings. Each list shows only a count; what a listing is evidenced by, the halal-certification caveat and the compile date are on the listing's own page under "Why it's listed".
 
-Tapping a listing opens its detail page with contact details and why it is listed. Website and email links open in Safari and Mail. Addresses are plain text that can be copied, with no map or directions.
+Tapping a listing opens its detail page with contact details and why it is listed. Website and email links open in Safari and Mail. A business with a street address has a Directions link, which hands the address to Apple Maps; the app itself shows no map and does not send the device's position. Addresses can also be copied.
 
 The bookmark saves a listing, and Saved in the top bar lists them. Saved listings are kept in `UserDefaults` on the device and are not sent anywhere; iOS includes them in device backups. Share sends a listing's name and public contact details, and leaves out the evidence for why it is listed.
 

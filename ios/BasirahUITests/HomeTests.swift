@@ -101,6 +101,7 @@ final class HomeTests: AppTestCase {
         XCTAssertTrue(app.staticTexts["Why it’s listed"].waitForExistence(timeout: 3))
         XCTAssertTrue(text(containing: "not the same as confirmed Muslim ownership").exists)
         XCTAssertTrue(app.buttons["Share"].exists)
+        XCTAssertTrue(element(containing: "Directions to Forno Flatbread Co.").exists)
         app.buttons["Save listing"].tap()
         XCTAssertTrue(app.buttons["Remove from saved"].waitForExistence(timeout: 3))
         capture("Listing detail")
