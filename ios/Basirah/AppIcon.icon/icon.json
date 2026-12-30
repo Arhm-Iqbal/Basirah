@@ -1,0 +1,16 @@
+{
+  "fill": { "solid": "srgb:0.92549,0.90980,0.85098,1.00000" },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "basirah-logo.svg",
+          "name": "Basirah",
+          "position": { "scale": 0.4, "translation-in-points": [0, 0] }
+        }
+      ],
+      "shadow": { "kind": "neutral", "opacity": 0.15 }
+    }
+  ],
+  "supported-platforms": { "squares": "shared" }
+}

@@ -1,0 +1,556 @@
+{
+  "compiled": "23 August 2026",
+  "business_notice": "Halal-certified means a business markets itself as halal, which is not the same as confirmed Muslim ownership. Verify before relying on any entry.",
+  "professional_notice": "Each entry states what it is evidenced by. Individual professionals are listed only once they have agreed to appear.",
+  "businesses": [
+    {
+      "name": "Forno Flatbread Co.",
+      "category": "Bakery",
+      "address": "3418 99 St NW, Edmonton, AB",
+      "basis": "Listed in YEGHalalFoodie curated Edmonton halal guide",
+      "latitude": 53.4684,
+      "longitude": -113.48872
+    },
+    {
+      "name": "Sunbake Pita Bakery",
+      "category": "Bakery",
+      "address": "10728 134 Ave NW, Edmonton, AB",
+      "basis": "Listed in YEGHalalFoodie curated Edmonton halal guide",
+      "latitude": 53.59524,
+      "longitude": -113.50618
+    },
+    {
+      "name": "Cedar Sweets (North)",
+      "category": "Bakery / Sweets",
+      "address": "10710 134 Ave NW, Edmonton, AB T5E 1J8",
+      "website": "https://cedarsweets.ca",
+      "basis": "Listed as halal bakery on Zabihah and in Muslim community directory",
+      "latitude": 53.59524,
+      "longitude": -113.50567
+    },
+    {
+      "name": "Cedar Sweets (West)",
+      "category": "Bakery / Sweets",
+      "address": "9951 170 St NW, Edmonton, AB T5P 4R5",
+      "website": "https://cedarsweets.ca",
+      "basis": "Listed as halal bakery on Zabihah and in Muslim community directory",
+      "latitude": 53.53859,
+      "longitude": -113.61417
+    },
+    {
+      "name": "Edmonton's Catering (Chef Awad)",
+      "category": "Catering",
+      "address": "Edmonton, AB (AHS-approved facility)",
+      "website": "https://edmontonscatering.com",
+      "basis": "Own site: 100% halal, proteins from AHS-certified halal suppliers"
+    },
+    {
+      "name": "AlBaqir Academy",
+      "category": "Education - Islamic school",
+      "address": "640 Parsons Rd SW, Edmonton, AB T6X 1N4",
+      "website": "https://www.albaqiracademy.com",
+      "basis": "Islamic school, self-identified",
+      "latitude": 53.42769,
+      "longitude": -113.48296
+    },
+    {
+      "name": "Edmonton Islamic Academy",
+      "category": "Education - K-12 private school",
+      "address": "14525 127 St, Edmonton, AB T6V 0B3",
+      "website": "https://www.islamicacademy.ca",
+      "basis": "Islamic private school, self-identified",
+      "latitude": 53.60754,
+      "longitude": -113.53941
+    },
+    {
+      "name": "Al Faruq Islamic School",
+      "category": "Education - K-9 private school",
+      "address": "4410 127 St SW, Edmonton, AB T6W 1A7",
+      "website": "https://www.afis.ca",
+      "basis": "Islamic private school, self-identified",
+      "latitude": 53.39231,
+      "longitude": -113.5419
+    },
+    {
+      "name": "MAC Islamic School",
+      "category": "Education - Preschool to Grade 9",
+      "address": "11342 127 St NW, Edmonton, AB T5M 0T8",
+      "website": "https://schools.macnet.ca/edmontonmacislamicschool/",
+      "basis": "Islamic school operated by Muslim Association of Canada",
+      "latitude": 53.5634,
+      "longitude": -113.54175
+    },
+    {
+      "name": "Edmonton Islamic Daycare & Preschool",
+      "category": "Education / Childcare",
+      "address": "13070 113 St NW, Edmonton, AB T5E 5A8",
+      "website": "https://alrashidfoundation.ca",
+      "basis": "Islamic daycare run by Al Rashid Foundation",
+      "latitude": 53.59107,
+      "longitude": -113.51569
+    },
+    {
+      "name": "Muevmnt Financial",
+      "category": "Finance - Islamic business/vehicle financing",
+      "address": "203 Mistatim Way NW, Edmonton, AB",
+      "website": "https://muevmnt.ca",
+      "basis": "Interest-free, Sharia-compliant financing provider",
+      "latitude": 53.60067,
+      "longitude": -113.58072
+    },
+    {
+      "name": "Canadian Halal Financial Corporation",
+      "category": "Finance - Islamic home financing",
+      "address": "Edmonton, AB",
+      "website": "https://www.halalfinancialcorp.com",
+      "basis": "Shariah-compliant home financing company, fatwa-certified"
+    },
+    {
+      "name": "Elsafadi Mediterranean Supermarket (Castle Downs)",
+      "category": "Grocery",
+      "address": "209-10807 Castle Downs Rd NW, Edmonton, AB T5X 3N7",
+      "website": "https://elsafadi.wixsite.com/elsafadi-supermarke",
+      "basis": "Advertises halal meat counter on own site",
+      "latitude": 53.62786,
+      "longitude": -113.5076
+    },
+    {
+      "name": "Elsafadi Mediterranean Supermarket (North)",
+      "category": "Grocery",
+      "address": "11316 134 Ave NW, Edmonton, AB T5E 1K5",
+      "website": "https://elsafadi.wixsite.com/elsafadi-supermarke",
+      "basis": "Advertises halal meat counter on own site",
+      "latitude": 53.59525,
+      "longitude": -113.5162
+    },
+    {
+      "name": "Sadaqat Supermarket",
+      "category": "Grocery",
+      "address": "3324 Parsons Rd NW, Edmonton, AB T6N 1B5",
+      "website": "https://sadaqatsupermarket.ca",
+      "basis": "Middle Eastern grocer; own site sells Islamic products and prayer carpets",
+      "latitude": 53.46637,
+      "longitude": -113.48663
+    },
+    {
+      "name": "Al Madina Halal Meat & Deli",
+      "category": "Grocery / Butcher",
+      "address": "12611 153 Ave NW, Edmonton, AB T5X 5X8",
+      "website": "https://halalmeatedmonton.ca",
+      "basis": "Site states family-run halal butcher shop",
+      "latitude": 53.61654,
+      "longitude": -113.53933
+    },
+    {
+      "name": "Alif Halal Meat & Groceries",
+      "category": "Grocery / Butcher",
+      "address": "3819 99 St NW, Edmonton, AB T6E 6J1",
+      "website": "https://www.alifhalalmeat.ca",
+      "basis": "Halal butcher; halal in name and site branding",
+      "latitude": 53.47238,
+      "longitude": -113.48522
+    },
+    {
+      "name": "Baba Halal Grocery & Bakery",
+      "category": "Grocery / Butcher",
+      "address": "9848 63 Ave NW, Edmonton, AB",
+      "basis": "Halal in business name",
+      "latitude": 53.50026,
+      "longitude": -113.485
+    },
+    {
+      "name": "Khan Halal Meat & Chapli Kabab",
+      "category": "Grocery / Butcher",
+      "address": "1005 Parsons Rd SW, Edmonton, AB T6X 0X2",
+      "website": "https://khanhalalmeat.ca",
+      "basis": "Halal butcher and Pakistani grocery, self-identified on own site",
+      "latitude": 53.42367,
+      "longitude": -113.47966
+    },
+    {
+      "name": "OJ's Halal Meat and Deli",
+      "category": "Grocery / Butcher",
+      "address": "100-10807 Castle Downs Rd NW, Edmonton, AB T5X 3N7",
+      "website": "https://ojshalalmeat.ca",
+      "basis": "Halal butcher; halal in business name and site branding",
+      "latitude": 53.62781,
+      "longitude": -113.50809
+    },
+    {
+      "name": "WestGate Halal Meat & Deli",
+      "category": "Grocery / Butcher",
+      "address": "9550 163 St NW, Edmonton, AB T5P 3M7",
+      "basis": "Halal in business name; listed in Edmonton halal directories",
+      "latitude": 53.53246,
+      "longitude": -113.60372
+    },
+    {
+      "name": "Berjak Law",
+      "category": "Legal - Wills & estates",
+      "address": "301-10080 Jasper Ave NW, Edmonton, AB T5J 1V9",
+      "website": "https://berjaklaw.ca",
+      "basis": "Markets Islamic wills per Sharia inheritance principles",
+      "latitude": 53.54118,
+      "longitude": -113.49307
+    },
+    {
+      "name": "Afghan Chopan Kebab",
+      "category": "Restaurant - Afghan",
+      "address": "10756 101 St NW, Edmonton, AB",
+      "basis": "Listed in ehalal.io Edmonton halal directory",
+      "latitude": 53.5527,
+      "longitude": -113.49418
+    },
+    {
+      "name": "Mr Halal Burger",
+      "category": "Restaurant - Burgers",
+      "address": "9715 137 Ave NW, Edmonton, AB",
+      "basis": "Halal in business name; listed in thehalalfood.ca directory",
+      "latitude": 53.59904,
+      "longitude": -113.49334
+    },
+    {
+      "name": "Donair & Shawarma House West",
+      "category": "Restaurant - Donair",
+      "address": "18555 Stony Plain Rd, Edmonton, AB T5S 2X6",
+      "website": "https://www.donairandshawarmahousewest.com",
+      "basis": "Own site: 100% halal certified, no pork or alcohol",
+      "latitude": 53.53876,
+      "longitude": -113.64432
+    },
+    {
+      "name": "Top Donair",
+      "category": "Restaurant - Donair / Pizza",
+      "address": "8210 144 Ave NW, Edmonton, AB T5E 2H4",
+      "website": "https://topdonairpizza.ca",
+      "basis": "Own site: menu prepared with halal-certified meats",
+      "latitude": 53.6073,
+      "longitude": -113.46825
+    },
+    {
+      "name": "Rayyan Restaurant",
+      "category": "Restaurant - East African",
+      "address": "10019 106 Ave NW, Edmonton, AB T5H 0N8",
+      "basis": "Listed in Edmonton halal restaurant directories",
+      "latitude": 53.54969,
+      "longitude": -113.49284
+    },
+    {
+      "name": "Village Restaurant",
+      "category": "Restaurant - East African",
+      "address": "10117 107 Ave NW, Edmonton, AB",
+      "basis": "Listed in ehalal.io Edmonton halal directory",
+      "latitude": 53.55129,
+      "longitude": -113.49485
+    },
+    {
+      "name": "Pharaohs Restaurant",
+      "category": "Restaurant - Egyptian",
+      "address": "5524 Calgary Trail NW, Edmonton, AB",
+      "basis": "Listed in Edmonton halal restaurant roundup",
+      "latitude": 53.49247,
+      "longitude": -113.49824
+    },
+    {
+      "name": "Shako Mako Restaurant",
+      "category": "Restaurant - Iraqi",
+      "address": "14041 Victoria Trail NW, Edmonton, AB T5Y 2B6",
+      "basis": "Listed in Edmonton halal restaurant roundup",
+      "latitude": 53.60297,
+      "longitude": -113.38504
+    },
+    {
+      "name": "Best Kabab",
+      "category": "Restaurant - Kebab",
+      "address": "13603 St Albert Trail NW, Edmonton, AB T5L 5E7",
+      "basis": "Listed in YEGHalalFoodie curated Edmonton halal guide",
+      "latitude": 53.59838,
+      "longitude": -113.57069
+    },
+    {
+      "name": "Al Salam Bakery & Restaurant",
+      "category": "Restaurant - Lebanese",
+      "address": "10141 34 Ave NW, Edmonton, AB",
+      "basis": "Listed in thehalalfood.ca Edmonton halal directory",
+      "latitude": 53.46715,
+      "longitude": -113.4896
+    },
+    {
+      "name": "Basha Donair & Shawarma",
+      "category": "Restaurant - Mediterranean",
+      "address": "16529 50 St NW, Edmonton, AB",
+      "basis": "Listed in ehalal.io Edmonton halal directory",
+      "latitude": 53.62695,
+      "longitude": -113.41087
+    },
+    {
+      "name": "Jerusalem Shawarma (North)",
+      "category": "Restaurant - Middle Eastern",
+      "address": "9320 137 Ave NW, Edmonton, AB T5E 6C2",
+      "website": "https://jerusalem-edmonton.com",
+      "basis": "Listed in YEGHalalFoodie curated Edmonton halal guide",
+      "latitude": 53.60021,
+      "longitude": -113.48577
+    },
+    {
+      "name": "Jerusalem Shawarma (Windermere)",
+      "category": "Restaurant - Middle Eastern",
+      "address": "1297 Windermere Way SW, Edmonton, AB T6W 0P1",
+      "website": "https://jerusalem-edmonton.com",
+      "basis": "Listed in YEGHalalFoodie curated Edmonton halal guide",
+      "latitude": 53.43561,
+      "longitude": -113.61679
+    },
+    {
+      "name": "Kabsa",
+      "category": "Restaurant - Middle Eastern",
+      "address": "5932 153 Ave NW, Edmonton, AB T5Y 2W4",
+      "basis": "Listed in Edmonton halal restaurant roundup",
+      "latitude": 53.6164,
+      "longitude": -113.43119
+    },
+    {
+      "name": "Paramount Fine Foods (Edmonton)",
+      "category": "Restaurant - Middle Eastern",
+      "address": "12922 167 Ave NW, Edmonton, AB",
+      "basis": "Halal chain founded by Mohamad Fakih, who publicly identifies as Muslim",
+      "latitude": 53.6293,
+      "longitude": -113.54691
+    },
+    {
+      "name": "Tajine House Restaurant",
+      "category": "Restaurant - Moroccan",
+      "address": "16642 109 Ave NW, Edmonton, AB T5P 1C2",
+      "website": "https://www.tajinehouserestaurant.com",
+      "basis": "Own site states 100% halal certified",
+      "latitude": 53.55655,
+      "longitude": -113.60687
+    },
+    {
+      "name": "The Bedouins Restaurant",
+      "category": "Restaurant - North African",
+      "address": "12832 137 Ave NW, Edmonton, AB T6V 0A3",
+      "basis": "Listed in Edmonton halal roundups and YEGHalalFoodie guide",
+      "latitude": 53.60052,
+      "longitude": -113.54288
+    },
+    {
+      "name": "Chenab Pakistani Restaurant",
+      "category": "Restaurant - Pakistani",
+      "address": "3927 106 St NW, Edmonton, AB T6J 2M3",
+      "website": "https://chenab.ca",
+      "basis": "Own site: 100% halal-certified, pork- and alcohol-free",
+      "latitude": 53.47506,
+      "longitude": -113.50456
+    },
+    {
+      "name": "Dera Pakhtoon",
+      "category": "Restaurant - Pakistani",
+      "address": "11813 105 St NW, Edmonton, AB",
+      "basis": "Listed in ehalal.io Edmonton halal directory",
+      "latitude": 53.57056,
+      "longitude": -113.50082
+    },
+    {
+      "name": "Khan Kebabs & Karahi",
+      "category": "Restaurant - Pakistani/Afghan",
+      "address": "2619 Ellwood Dr SW, Edmonton, AB T6X 0A9",
+      "website": "https://khankebabs.ca",
+      "basis": "Site describes it as Pakistani and Afghani halal restaurant",
+      "latitude": 53.42916,
+      "longitude": -113.47339
+    },
+    {
+      "name": "Eat & Dip",
+      "category": "Restaurant - Shawarma",
+      "address": "6877 Ad Astra Blvd NW, Edmonton, AB T5E 4G6",
+      "website": "https://eatanddip.ca",
+      "basis": "Own site states 100% halal certified",
+      "latitude": 53.60659,
+      "longitude": -113.51547
+    },
+    {
+      "name": "Banaadiri African Bistro",
+      "category": "Restaurant - Somali",
+      "address": "11732 95 St NW, Edmonton, AB",
+      "basis": "Listed on Zabihah as halal Somali; in Muslim community directory",
+      "latitude": 53.56965,
+      "longitude": -113.48752
+    },
+    {
+      "name": "Sahaba Restaurant",
+      "category": "Restaurant - Somali",
+      "address": "10715 107 Ave NW, Edmonton, AB",
+      "basis": "Listed on Zabihah and ehalal.io as halal",
+      "latitude": 53.55118,
+      "longitude": -113.50552
+    },
+    {
+      "name": "Tarrka House by Sareng",
+      "category": "Restaurant - South Asian",
+      "address": "326 Saddleback Rd NW, Edmonton, AB T6J 4R7",
+      "basis": "Listed in Edmonton halal restaurant roundup",
+      "latitude": 53.46108,
+      "longitude": -113.53107
+    },
+    {
+      "name": "The Biryani Box",
+      "category": "Restaurant - South Asian",
+      "address": "4440 Calgary Trail NW, Edmonton, AB",
+      "basis": "Listed in ehalal.io Edmonton halal directory",
+      "latitude": 53.48258,
+      "longitude": -113.4957
+    },
+    {
+      "name": "Istanbul Kebab and Donair",
+      "category": "Restaurant - Turkish",
+      "address": "12556 132 Ave NW, Edmonton, AB",
+      "basis": "Listed in YEGHalalFoodie curated Edmonton halal guide",
+      "latitude": 53.59312,
+      "longitude": -113.53909
+    },
+    {
+      "name": "Turquaz Kebab House",
+      "category": "Restaurant - Turkish",
+      "address": "13310 137 Ave NW, Edmonton, AB T5L 4Z6",
+      "website": "https://www.turquazkebabhouse.com",
+      "basis": "Listed as fully halal-certified in thehalalfood.ca directory",
+      "latitude": 53.59992,
+      "longitude": -113.55117
+    },
+    {
+      "name": "Photastic Halal Fine Vietnamese Cuisine",
+      "category": "Restaurant - Vietnamese",
+      "address": "9320 34 Ave NW, Edmonton, AB T6E 5X8",
+      "basis": "Halal in business name",
+      "latitude": 53.46672,
+      "longitude": -113.47621
+    },
+    {
+      "name": "Yemen Kitchen",
+      "category": "Restaurant - Yemeni",
+      "address": "7111 Argyll Rd NW, Edmonton, AB",
+      "basis": "Listed on Zabihah as halal Yemeni restaurant",
+      "latitude": 53.50996,
+      "longitude": -113.43788
+    },
+    {
+      "name": "One Stop Halal and Cafe",
+      "category": "Restaurant / Cafe",
+      "address": "11748 81 St NW, Edmonton, AB T5B 2S4",
+      "basis": "Halal in business name",
+      "latitude": 53.57012,
+      "longitude": -113.46575
+    },
+    {
+      "name": "Al-Hikmah Bookstore & Clothing",
+      "category": "Retail - Books / Islamic clothing",
+      "address": "8901A 118 Ave NW, Edmonton, AB T5B 0T5",
+      "website": "https://alhikmahbookstore.com",
+      "basis": "Islamic bookstore selling Quran, Hadith and Islamic clothing",
+      "latitude": 53.57022,
+      "longitude": -113.47854
+    },
+    {
+      "name": "Yasmin House of Islamic Clothing & Kiddie Corner",
+      "category": "Retail - Islamic wear",
+      "address": "Mill Woods Town Centre, 2331 66 St NW, Edmonton, AB",
+      "basis": "Islamic Clothing in business name; listed as mall tenant",
+      "latitude": 53.45581,
+      "longitude": -113.43074
+    },
+    {
+      "name": "Afflatus Hijab",
+      "category": "Retail - Modest fashion",
+      "address": "5509 130 Ave NW, Edmonton, AB T5A 1B7",
+      "basis": "Modest/hijab clothing brand; featured by Global News as Edmonton modest clothing store",
+      "latitude": 53.58888,
+      "longitude": -113.42668
+    },
+    {
+      "name": "Amana Travel",
+      "category": "Travel - Umrah / Hajj",
+      "address": "10707 107 Ave NW, Edmonton, AB T5H 0W6",
+      "website": "https://amanatravel.ca",
+      "basis": "Specializes in Umrah packages and travel to Saudi Arabia",
+      "latitude": 53.55118,
+      "longitude": -113.5055
+    },
+    {
+      "name": "Edmonton Hijama Therapy",
+      "category": "Wellness - Hijama cupping",
+      "address": "2717 Collins Cres SW, Edmonton, AB",
+      "basis": "Hijama (prophetic cupping) practice; Hijama in name",
+      "latitude": 53.4097,
+      "longitude": -113.50948
+    },
+    {
+      "name": "Hijama By Mona",
+      "category": "Wellness - Hijama cupping",
+      "address": "12814 143A Ave NW, Edmonton, AB T6V 1C8",
+      "website": "https://www.hijamabymona.ca",
+      "basis": "Site describes reviving prophetic/sunnah medicine",
+      "latitude": 53.60641,
+      "longitude": -113.54258
+    }
+  ],
+  "health_professionals": [
+    {
+      "name": "IslamicFamily (IFSSA)",
+      "role": "Organization",
+      "specialty": "Islamically-integrated counselling, mental health, dietitian, newcomer support",
+      "organization": "IslamicFamily Hub, 2-786, 10545 108 St, Edmonton, AB T5H 2Z8",
+      "website": "https://www.islamicfamily.ca",
+      "email": "counselling@islamicfamily.ca",
+      "basis": "Own site: 'culturally sensitive and Islamically-integrated mental health support'. Phone (780) 900-2777",
+      "confidence": "Organization"
+    },
+    {
+      "name": "Revive Counselling",
+      "role": "Organization",
+      "specialty": "Islamically Integrated Counselling listed as a named service area",
+      "organization": "North and South Edmonton locations",
+      "website": "https://www.revivecounselling.ca",
+      "basis": "Practice website lists Islamically Integrated Counselling as a specialty",
+      "confidence": "Organization"
+    },
+    {
+      "name": "Overcome Anxiety Psychological",
+      "role": "Organization",
+      "specialty": "Islamic therapy / counselling for Muslim women; anxiety",
+      "organization": "Edmonton (largely virtual)",
+      "website": "https://overanxietypsych.com",
+      "basis": "Dedicated 'Islamic Therapy Edmonton' and 'Islamic counselling for Muslim women' pages",
+      "confidence": "Organization"
+    }
+  ],
+  "lawyers": [
+    {
+      "name": "Canadian Muslim Lawyers Association - Alberta Chapter",
+      "role": "Organization",
+      "specialty": "All practice areas; professional association and referral directory",
+      "organization": "CMLA / ACAM",
+      "website": "https://directory.cmla-acam.ca/location/edmonton/",
+      "basis": "Runs an Alberta chapter with Edmonton events and a public Edmonton member directory",
+      "confidence": "Organization"
+    },
+    {
+      "name": "Al Rashid Mosque - Islamic Wills service",
+      "role": "Organization",
+      "specialty": "Islamic wills / estate planning (no individual lawyers named)",
+      "organization": "Al Rashid Mosque",
+      "website": "https://alrashidmosque.ca/will/",
+      "basis": "Mosque page states imams and attorneys trained in Islamic estate planning prepare Islamic wills",
+      "confidence": "Organization"
+    },
+    {
+      "name": "Al Rashid Mosque - Family Services",
+      "role": "Organization",
+      "specialty": "Nikah contracts, Islamic divorce, Islamic wills (religious, not legal representation)",
+      "organization": "Al Rashid Mosque",
+      "website": "https://alrashidmosque.ca/family-services/",
+      "basis": "Mosque page describes marriage-contract facilitation and Islamic divorce navigation",
+      "confidence": "Organization"
+    }
+  ]
+}
