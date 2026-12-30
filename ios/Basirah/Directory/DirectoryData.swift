@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 
 struct DirectoryBusiness: Decodable, Identifiable, Hashable {
@@ -6,8 +7,15 @@ struct DirectoryBusiness: Decodable, Identifiable, Hashable {
     let address: String?
     let website: String?
     let basis: String
+    let latitude: Double?
+    let longitude: Double?
 
     var id: String { "\(name)|\(address ?? "")" }
+
+    var location: CLLocation? {
+        guard let latitude, let longitude else { return nil }
+        return CLLocation(latitude: latitude, longitude: longitude)
+    }
 
     // Categories are written "Type - Subtype" or "Type / Subtype"; people browse by the first part.
     var type: String {
@@ -36,8 +44,16 @@ enum DirectoryCategory: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
+    var label: String {
+        self == .lawyers ? "Legal" : rawValue
+    }
+
     var title: String {
-        self == .health ? "Health professionals" : rawValue
+        switch self {
+        case .businesses: rawValue
+        case .health: "Health services"
+        case .lawyers: "Legal services"
+        }
     }
 
     var filterLabel: String {
@@ -54,6 +70,7 @@ struct DirectoryOption: Identifiable, Hashable {
     let count: Int
 
     var id: String { label }
+    var title: String { "\(label) (\(count))" }
 }
 
 struct DirectoryMatches {
@@ -237,6 +254,23 @@ enum DirectoryEntry: Hashable, Identifiable {
             [person.name, person.role, person.organization, person.website, person.email]
         }
         return lines.compactMap { $0 }.joined(separator: "\n") + "\n\nFrom the Basirah community directory."
+    }
+}
+
+extension Array where Element == DirectoryBusiness {
+    // Listings without a street address have no distance, so they go last in their usual order.
+    func nearest(to place: CLLocation) -> [DirectoryBusiness] {
+        enumerated()
+            .map { (offset: $0.offset, business: $0.element, distance: $0.element.location?.distance(from: place)) }
+            .sorted { first, second in
+                switch (first.distance, second.distance) {
+                case let (near?, far?) where near != far: near < far
+                case (_?, nil): true
+                case (nil, _?): false
+                default: first.offset < second.offset
+                }
+            }
+            .map(\.business)
     }
 }
 

@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct ScrollRequest: Equatable {
+    static let top: AnyHashable = "page.top"
+
     var target: AnyHashable
     var count = 0
 }
@@ -21,6 +23,19 @@ struct Page<Content: View>: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 24)
                     .frame(maxWidth: .infinity)
+                    // Solid behind the content, fading out through the bottom padding, so that
+                    // text is never drawn over the skyline in the page background.
+                    .background {
+                        VStack(spacing: 0) {
+                            Brand.cream
+                            LinearGradient(colors: [Brand.cream, Brand.cream.opacity(0)],
+                                           startPoint: .top, endPoint: .bottom)
+                                .frame(height: 24)
+                        }
+                    }
+                    .overlay(alignment: .top) {
+                        Color.clear.frame(height: 1).id(ScrollRequest.top)
+                    }
             }
             .onChange(of: scroll) { _, request in
                 guard let request else { return }
@@ -34,6 +49,7 @@ struct Page<Content: View>: View {
         .foregroundStyle(Brand.teal)
         .tint(Brand.rust)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Brand.cream, for: .navigationBar)
     }
 }
 

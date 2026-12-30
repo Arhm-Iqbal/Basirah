@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct BasirahApp: App {
     @State private var saved = SavedListings()
+    @State private var location = LocationProvider()
 
     var body: some Scene {
         WindowGroup {
@@ -25,6 +26,7 @@ struct BasirahApp: App {
                     }
             }
             .environment(saved)
+            .environment(location)
             .tint(Brand.teal)
             .preferredColorScheme(.light)
         }

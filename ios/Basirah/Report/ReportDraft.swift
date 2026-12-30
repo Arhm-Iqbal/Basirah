@@ -55,7 +55,7 @@ struct ReviewRow: Identifiable, Hashable {
     var id: String { label }
 }
 
-struct ReportDraft {
+struct ReportDraft: Equatable {
     var route: IncidentRoute?
     var onlinePlatform = ""
     var onlineHarms: Set<String> = []
@@ -74,6 +74,12 @@ struct ReportDraft {
     var weapon = ""
     var description = ""
     var otherDetails = ""
+
+    var hasAnswers: Bool {
+        var blank = ReportDraft()
+        blank.route = route
+        return self != blank
+    }
 
     // Deliberately permissive. Someone reporting a hate incident may not have a date, a link
     // or any idea who was responsible, and turning them away over a missing field is worse

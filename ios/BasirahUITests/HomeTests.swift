@@ -1,15 +1,6 @@
 import XCTest
 
-@MainActor
-final class HomeTests: XCTestCase {
-    private let app = XCUIApplication()
-
-    override func setUp() {
-        continueAfterFailure = false
-        app.launchArguments = ["-directory.saved", "()"]
-        app.launch()
-    }
-
+final class HomeTests: AppTestCase {
     func testMenuRoutes() {
         XCTAssertTrue(app.staticTexts["Report. Connect. Protect."].waitForExistence(timeout: 5))
         capture("Home")
@@ -64,14 +55,24 @@ final class HomeTests: XCTestCase {
         openCards()
         app.buttons["Find Support"].tap()
         XCTAssertTrue(app.staticTexts["Businesses"].waitForExistence(timeout: 3))
-        XCTAssertTrue(text(containing: "entries, compiled").exists)
+        XCTAssertTrue(text(containing: "58 entries, compiled").exists)
+
+        let filter = app.buttons["Business type"]
+        XCTAssertEqual(filter.value as? String, "All (58)")
+        filter.tap()
+        app.buttons["Bakery (4)"].tap()
+        XCTAssertTrue(text(containing: "4 entries, compiled").waitForExistence(timeout: 3))
+        XCTAssertEqual(filter.value as? String, "Bakery (4)")
+        XCTAssertFalse(app.buttons["Sort by distance from me"].isSelected)
         XCTAssertTrue(text(containing: "not the same as confirmed Muslim ownership").exists)
         XCTAssertFalse(app.buttons["Explore mosques"].exists)
 
-        app.buttons["Lawyers"].tap()
-        XCTAssertTrue(app.staticTexts["Lawyers"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.buttons["Lawyers"].isSelected)
-        XCTAssertTrue(text(containing: "No entry was inferred from a person").exists)
+        app.buttons["Legal"].tap()
+        XCTAssertTrue(app.staticTexts["Legal services"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Legal"].isSelected)
+        XCTAssertTrue(text(containing: "3 entries, compiled").exists)
+        XCTAssertTrue(text(containing: "only once they have agreed").exists)
+        XCTAssertFalse(app.buttons["Sort by distance from me"].exists)
         capture("Directory lawyers")
 
         let search = app.textFields.firstMatch
@@ -79,7 +80,7 @@ final class HomeTests: XCTestCase {
         search.typeText("cedar")
         XCTAssertTrue(app.staticTexts["Search results"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["Cedar Sweets (North)"].exists)
-        XCTAssertFalse(app.buttons["Lawyers"].exists)
+        XCTAssertFalse(app.buttons["Legal"].exists)
         capture("Directory search")
 
         app.buttons["Clear search"].tap()
@@ -144,6 +145,7 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Location"].waitForExistence(timeout: 3))
         press("Next")
         XCTAssertTrue(text(containing: "A neighbourhood, street, or building").waitForExistence(timeout: 3))
+        capture("Report location")
         try audit("Report location")
         app.buttons["Mosque"].tap()
         press("Next")
@@ -181,6 +183,13 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Online details"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.staticTexts["Step 1 of 3"].exists)
 
+        press("Back")
+        XCTAssertTrue(app.staticTexts["Report an incident"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["Cancel"].exists)
+        XCTAssertTrue(app.navigationBars.buttons.firstMatch.exists)
+        press("Start this report")
+        XCTAssertTrue(app.staticTexts["Online details"].waitForExistence(timeout: 3))
+
         press("Next")
         XCTAssertTrue(text(containing: "Which site or app").waitForExistence(timeout: 3))
         XCTAssertTrue(text(containing: "Choose what happened").exists)
@@ -216,8 +225,13 @@ final class HomeTests: XCTestCase {
         capture("Report review")
         press("Back")
         XCTAssertTrue(app.staticTexts["What happened"].waitForExistence(timeout: 3))
-        press("Next")
-        press("Close without sending")
+
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["Keep writing"].waitForExistence(timeout: 3))
+        app.buttons["Keep writing"].tap()
+        XCTAssertTrue(app.staticTexts["What happened"].exists)
+        app.buttons["Cancel"].tap()
+        app.buttons["Discard report"].tap()
         XCTAssertTrue(app.buttons["Open menu"].waitForExistence(timeout: 3))
     }
 
@@ -253,48 +267,5 @@ final class HomeTests: XCTestCase {
         capture("Sign up")
         press("File a report without an account")
         XCTAssertTrue(app.staticTexts["Report an incident"].waitForExistence(timeout: 3))
-    }
-
-    private func audit(_ screen: String) throws {
-        var issues: [String] = []
-        try app.performAccessibilityAudit { issue in
-            issues.append("\(issue.compactDescription) [\(issue.element?.description ?? "no element")]")
-            return true
-        }
-        XCTAssertTrue(issues.isEmpty, "\(screen): \(issues.joined(separator: "; "))")
-    }
-
-    private func text(containing fragment: String) -> XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", fragment)).firstMatch
-    }
-
-    private func element(containing fragment: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", fragment)).firstMatch
-    }
-
-    private func openCards() {
-        app.buttons["Show support and report options"].tap()
-        XCTAssertTrue(app.buttons["Find Support"].wait(for: \.isHittable, toEqual: true, timeout: 3))
-    }
-
-    // Scrolling first also puts the keyboard away, which can otherwise sit over the button.
-    private func press(_ label: String) {
-        let button = app.buttons[label]
-        if !button.isHittable { app.swipeUp() }
-        button.tap()
-    }
-
-    private func openMenu() {
-        let open = app.buttons["Open menu"]
-        XCTAssertTrue(open.wait(for: \.isHittable, toEqual: true, timeout: 3))
-        open.tap()
-        XCTAssertTrue(app.buttons["Close menu"].wait(for: \.isHittable, toEqual: true, timeout: 3))
-    }
-
-    private func capture(_ name: String) {
-        let screenshot = XCTAttachment(screenshot: app.screenshot())
-        screenshot.name = name
-        screenshot.lifetime = .keepAlways
-        add(screenshot)
     }
 }

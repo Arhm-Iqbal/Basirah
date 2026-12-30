@@ -62,9 +62,13 @@ struct HomeView: View {
                     .onTapGesture { toggleMenu() }
                     .accessibilityHidden(true)
                     .transition(.opacity)
+                    .zIndex(1)
 
+                // Without an explicit order SwiftUI drops a view behind its siblings while it is
+                // being removed, so the menu would vanish instead of sliding out.
                 HomeMenu(focus: $focus, close: toggleMenu)
                     .transition(reduceMotion ? .opacity : .move(edge: .trailing))
+                    .zIndex(2)
             }
         }
         .background(Brand.cream.ignoresSafeArea())
@@ -107,6 +111,7 @@ struct HomeView: View {
 
 private struct Hero: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.features) private var features
     @State private var visible = false
     let showActions: () -> Void
 
@@ -141,7 +146,7 @@ private struct Hero: View {
                     .contentShape(Rectangle())
             }
             .padding(.bottom, 12)
-            .accessibilityLabel("Show support and report options")
+            .accessibilityLabel(features.reporting ? "Show support and report options" : "Show support options")
         }
         .frame(maxWidth: .infinity)
     }

@@ -7,9 +7,9 @@ struct ReportView: View {
     @State private var index: Int?
     @State private var errors: [ReportField: String] = [:]
     @State private var scroll: ScrollRequest?
+    @State private var confirmingDiscard = false
     @AccessibilityFocusState private var headingFocused: Bool
 
-    private static let top = "top"
 
     private var steps: [ReportStep] {
         draft.route.map(ReportStep.steps(for:)) ?? []
@@ -25,13 +25,40 @@ struct ReportView: View {
                 start
             }
         }
-        // A swipe back would otherwise throw away a half-written report.
-        .navigationBarBackButtonHidden(index != nil)
+        // A swipe back would otherwise throw away a half-written report, so leaving goes
+        // through Cancel once there is anything to lose.
+        .navigationBarBackButtonHidden(guarded)
+        .toolbar {
+            if guarded {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        if draft.hasAnswers {
+                            confirmingDiscard = true
+                        } else {
+                            dismiss()
+                        }
+                    } label: {
+                        Label("Cancel", systemImage: "xmark")
+                    }
+                }
+            }
+        }
+        // An alert, not a confirmation dialog: from a toolbar button iOS 26 shows a dialog as a
+        // popover without its cancel button.
+        .alert("Discard this report?", isPresented: $confirmingDiscard) {
+            Button("Discard report", role: .destructive) { dismiss() }
+            Button("Keep writing", role: .cancel) {}
+        } message: {
+            Text("Nothing has been sent. Your answers will be cleared.")
+        }
+    }
+
+    private var guarded: Bool {
+        index != nil || draft.hasAnswers
     }
 
     @ViewBuilder private var start: some View {
         Wordmark(height: 44)
-            .id(Self.top)
         PageTitle(text: Destination.report.title)
             .accessibilityFocused($headingFocused)
         Notice(text: "In immediate danger? Call 911. This form is for documentation, not emergency response.",
@@ -86,9 +113,8 @@ struct ReportView: View {
 
     @ViewBuilder private func progress(_ index: Int) -> some View {
         Text("Step \(index + 1) of \(steps.count)")
-            .font(.footnote.weight(.semibold))
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(Brand.muted)
-            .id(Self.top)
         PageTitle(text: steps[index].title)
             .accessibilityFocused($headingFocused)
         ProgressView(value: Double(index + 1), total: Double(steps.count))
@@ -100,12 +126,13 @@ struct ReportView: View {
         let layout = typeSize > .xLarge ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         return layout {
             Button(action: back) {
-                Text("Back").choice(selected: false, minHeight: 48)
+                Text("Back").choice(selected: false, minHeight: 48, fill: true)
             }
             Button(action: step == .review ? { dismiss() } : next) {
                 Text(step == .review ? "Close without sending" : "Next").primaryAction()
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .buttonStyle(.plain)
         .padding(.top, 8)
     }
@@ -136,7 +163,7 @@ struct ReportView: View {
     private func move(to target: Int?) {
         errors = [:]
         index = target
-        request(Self.top)
+        request(ScrollRequest.top)
         // VoiceOver ignores a focus request for a heading that has not been laid out yet.
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(300))

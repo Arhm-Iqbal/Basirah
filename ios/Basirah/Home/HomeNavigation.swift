@@ -8,6 +8,9 @@ struct HomeMenu: View {
     let focus: AccessibilityFocusState<HomeFocus?>.Binding
     let close: () -> Void
 
+    @Environment(\.features) private var features
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         ScrollView {
             VStack(spacing: 4) {
@@ -25,7 +28,7 @@ struct HomeMenu: View {
                     .accessibilityFocused(focus, equals: .closeMenu)
                 }
                 .padding(.bottom, 16)
-                ForEach(Destination.menu, id: \.self) { item in
+                ForEach(Destination.menu(for: features), id: \.self) { item in
                     NavigationLink(value: item) {
                         Text(item.rawValue)
                             .font(.headline)
@@ -42,7 +45,7 @@ struct HomeMenu: View {
             }
             .padding(20)
         }
-        .frame(maxWidth: 288)
+        .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : 288)
         .background {
             Color.white.ignoresSafeArea()
                 .shadow(color: .black.opacity(0.12), radius: 14, x: -5)
@@ -53,14 +56,18 @@ struct HomeMenu: View {
 }
 
 struct HomeActions: View {
+    @Environment(\.features) private var features
+
     var body: some View {
         VStack(spacing: 24) {
             card(.resources, icon: "lifepreserver", title: "Find Support",
-                 description: "Browse the Edmonton directory of Muslim-owned and halal businesses, health professionals, and lawyers.",
+                 description: "Browse the Edmonton directory of Muslim-owned and halal businesses, and health and legal services.",
                  action: "Find support")
-            card(.report, icon: "exclamationmark.shield", title: "Report an Incident",
-                 description: "Document online or in-person Islamophobia, threats, discrimination, harassment, or other safety concerns.",
-                 action: "Make a report")
+            if features.reporting {
+                card(.report, icon: "exclamationmark.shield", title: "Report an Incident",
+                     description: "Document online or in-person Islamophobia, threats, discrimination, harassment, or other safety concerns.",
+                     action: "Make a report")
+            }
         }
         .frame(maxWidth: 560)
         .padding(.horizontal, 16)
@@ -107,13 +114,16 @@ struct HomeActions: View {
 struct HomeFooter<Logo: View>: View {
     @ViewBuilder let logo: () -> Logo
 
+    @Environment(\.features) private var features
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
+        let row = typeSize > .xLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 20))
         VStack(alignment: .leading, spacing: 32) {
             logo()
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 32) { links }
-                VStack(alignment: .leading) { links }
-            }
+            row { links }
             Divider().overlay(.white.opacity(0.1))
             Text("Basirah does not replace emergency services. If you are in immediate danger, contact your local emergency services.")
                 .font(.subheadline)
@@ -128,12 +138,14 @@ struct HomeFooter<Logo: View>: View {
     }
 
     private var links: some View {
-        ForEach(Destination.footer, id: \.self) { item in
+        ForEach(Destination.footer(for: features), id: \.self) { item in
             NavigationLink(value: item) {
                 Text(item.rawValue)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Brand.cream.opacity(0.85))
-                    .frame(minHeight: 44)
+                    .padding(.trailing, 12)
+                    .frame(minWidth: 44, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
             }
         }
     }

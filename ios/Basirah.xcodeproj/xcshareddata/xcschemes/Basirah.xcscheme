@@ -44,6 +44,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9D589131197B2FDD6022D0C7"
+               BuildableName = "BasirahTests.xctest"
+               BlueprintName = "BasirahTests"
+               ReferencedContainer = "container:Basirah.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "C2F619626205F983E6A70DC3"
                BuildableName = "BasirahUITests.xctest"
                BlueprintName = "BasirahUITests"

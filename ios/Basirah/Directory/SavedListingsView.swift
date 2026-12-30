@@ -12,7 +12,7 @@ struct SavedListingsView: View {
                 .font(Brand.display(30))
                 .tracking(-0.8)
                 .accessibilityAddTraits(.isHeader)
-            Text("Saved on this device only.")
+            Text("Kept on this device and not sent to Basirah.")
                 .foregroundStyle(Brand.muted)
             if entries.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {

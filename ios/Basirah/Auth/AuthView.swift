@@ -7,6 +7,7 @@ struct AuthView: View {
     @State private var errors: [AuthField: String] = [:]
     @State private var checked = false
     @FocusState private var focus: AuthField?
+    @Environment(\.features) private var features
 
     var body: some View {
         Page {
@@ -50,8 +51,10 @@ struct AuthView: View {
                 Button(action: switchMode) {
                     link(mode == .login ? "Don’t have an account? Sign up" : "Already have an account? Log in")
                 }
-                NavigationLink(value: Destination.report) {
-                    link("File a report without an account")
+                if features.reporting {
+                    NavigationLink(value: Destination.report) {
+                        link("File a report without an account")
+                    }
                 }
             }
             .buttonStyle(.plain)
@@ -87,8 +90,9 @@ struct AuthView: View {
     private func submit() {
         errors = AuthForm.errors(email: email, password: password, mode: mode)
         checked = errors.isEmpty
-        focus = AuthField.allCases.first { errors[$0] != nil }
-        let message = focus.flatMap { errors[$0] } ?? result
+        let first = AuthField.allCases.first { errors[$0] != nil }
+        focus = first
+        let message = first.flatMap { errors[$0] } ?? result
         AccessibilityNotification.Announcement(message).post()
     }
 

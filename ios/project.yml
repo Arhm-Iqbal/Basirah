@@ -27,14 +27,30 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Basirah
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSLocationWhenInUseUsageDescription: Basirah uses your location to sort the directory by distance from you. Your location stays on this device.
         UIAppFonts: [CreatoDisplay-Bold.otf]
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Light
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
+  BasirahTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - BasirahTests
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Basirah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Basirah
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: Basirah
   BasirahUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -52,4 +68,5 @@ schemes:
         Basirah: all
     test:
       targets:
+        - BasirahTests
         - BasirahUITests
