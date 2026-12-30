@@ -187,3 +187,68 @@ struct CommunityDirectory: Decodable {
         category == .lawyers ? lawFacets : healthFacets
     }
 }
+
+enum DirectoryEntry: Hashable, Identifiable {
+    case business(DirectoryBusiness)
+    case professional(DirectoryProfessional, DirectoryCategory)
+
+    var id: String {
+        switch self {
+        case .business(let business): "business:\(business.id)"
+        case .professional(let person, let category): "\(category.rawValue.lowercased()):\(person.id)"
+        }
+    }
+
+    var category: DirectoryCategory {
+        switch self {
+        case .business: .businesses
+        case .professional(_, let category): category
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .business(let business): business.name
+        case .professional(let person, _): person.name
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .business(let business): business.category
+        case .professional(let person, _): person.role
+        }
+    }
+
+    var basis: String {
+        switch self {
+        case .business(let business): business.basis
+        case .professional(let person, _): person.basis
+        }
+    }
+
+    // Leaves out the evidence for why someone is listed, so a shared listing carries only
+    // their public contact details.
+    var shareText: String {
+        let lines: [String?] = switch self {
+        case .business(let business):
+            [business.name, business.category, business.address, business.website]
+        case .professional(let person, _):
+            [person.name, person.role, person.organization, person.website, person.email]
+        }
+        return lines.compactMap { $0 }.joined(separator: "\n") + "\n\nFrom the Basirah community directory."
+    }
+}
+
+enum DirectoryRoute: Hashable {
+    case entry(DirectoryEntry)
+    case saved
+}
+
+extension CommunityDirectory {
+    var entries: [DirectoryEntry] {
+        businesses.map(DirectoryEntry.business)
+            + healthProfessionals.map { .professional($0, .health) }
+            + lawyers.map { .professional($0, .lawyers) }
+    }
+}

@@ -30,7 +30,7 @@ enum Destination: String, Hashable {
         case .signup:
             "Account creation is unavailable in this preview."
         case .privacy:
-            "This preview works offline. It doesn’t collect incident details, credentials, your location, or what you search for in the directory. Website and email links open in other apps."
+            "This preview works offline. It doesn’t collect incident details, credentials, your location, or what you search for in the directory. Listings you save stay on this device. Website and email links open in other apps."
         }
     }
 }

@@ -6,6 +6,7 @@ final class HomeTests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
+        app.launchArguments = ["-directory.saved", "()"]
         app.launch()
     }
 
@@ -80,7 +81,7 @@ final class HomeTests: XCTestCase {
         search.tap()
         search.typeText("cedar")
         XCTAssertTrue(app.staticTexts["Search results"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.staticTexts["Cedar Sweets (North)"].exists)
+        XCTAssertTrue(app.buttons["Cedar Sweets (North)"].exists)
         XCTAssertFalse(app.buttons["Lawyers"].exists)
         capture("Directory search")
 
@@ -88,6 +89,30 @@ final class HomeTests: XCTestCase {
         search.tap()
         search.typeText("zzzz")
         XCTAssertTrue(app.staticTexts["No resources match that search."].waitForExistence(timeout: 3))
+    }
+
+    func testListingDetailAndSaved() {
+        app.buttons["Show report and support options"].tap()
+        XCTAssertTrue(app.buttons["Find Support"].wait(for: \.isHittable, toEqual: true, timeout: 3))
+        app.buttons["Find Support"].tap()
+        XCTAssertTrue(app.buttons["Forno Flatbread Co."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Save Forno Flatbread Co."].exists)
+
+        app.buttons["Forno Flatbread Co."].tap()
+        XCTAssertTrue(app.staticTexts["Why it’s listed"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Share"].exists)
+        app.buttons["Save listing"].tap()
+        XCTAssertTrue(app.buttons["Remove from saved"].waitForExistence(timeout: 3))
+        capture("Listing detail")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        XCTAssertTrue(app.buttons["Remove Forno Flatbread Co. from saved"].waitForExistence(timeout: 3))
+        app.navigationBars.buttons["Saved"].tap()
+        XCTAssertTrue(app.staticTexts["Saved listings"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Forno Flatbread Co."].exists)
+        capture("Saved")
+        app.buttons["Remove Forno Flatbread Co. from saved"].tap()
+        XCTAssertTrue(app.staticTexts["Nothing saved yet."].waitForExistence(timeout: 3))
     }
 
     func testAccessibilityAudit() throws {
@@ -104,6 +129,13 @@ final class HomeTests: XCTestCase {
         app.buttons["Find Support"].tap()
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
         try audit("Directory")
+        app.buttons["Forno Flatbread Co."].tap()
+        XCTAssertTrue(app.staticTexts["Why it’s listed"].waitForExistence(timeout: 3))
+        try audit("Listing detail")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["Saved"].tap()
+        XCTAssertTrue(app.staticTexts["Saved listings"].waitForExistence(timeout: 3))
+        try audit("Saved listings")
     }
 
     private func audit(_ screen: String) throws {

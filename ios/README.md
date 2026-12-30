@@ -16,7 +16,11 @@ Find Support and Resources open the Edmonton directory of businesses, health pro
 node Scripts/export-directory.mjs
 ```
 
-Pick a category, narrow it by business type, discipline or practice area, or search across everything. The filters and search follow the same rules as `frontend/src/components/community-directory.tsx`. Each list shows when it was compiled and the notice about what an entry is evidenced by. Website and email links open in Safari and Mail. Addresses are plain text with no map or directions.
+Pick a category, narrow it by business type, discipline or practice area, or search across everything. The filters and search follow the same rules as `frontend/src/components/community-directory.tsx`. Each list shows when it was compiled and the notice about what an entry is evidenced by.
+
+Tapping a listing opens its detail page with contact details and why it is listed. Website and email links open in Safari and Mail. Addresses are plain text that can be copied, with no map or directions.
+
+The bookmark saves a listing, and Saved in the top bar lists them. Saved listings are kept in `UserDefaults` on the device and go nowhere else. Share sends a listing's name and public contact details, and leaves out the evidence for why it is listed.
 
 Adding a listing is left out because it needs a signed-in account. Corrections go by email.
 
@@ -26,7 +30,7 @@ Each home card is a single VoiceOver button named by its title ("Report an Incid
 
 Icons and wordmarks inside labelled buttons are hidden from assistive technology, so each button is one element.
 
-The UI tests cover the card names, the scroll content being hidden behind the menu, the menu button staying usable after the menu closes, and directory browsing and search, and an accessibility audit of the home screen, menu, cards and directory. XCUITest still lists SwiftUI elements that are hidden from accessibility, so it cannot confirm the top bar is hidden behind the menu or where VoiceOver focus lands. Check both with VoiceOver on a device.
+The UI tests cover the card names, the scroll content being hidden behind the menu, the menu button staying usable after the menu closes, and directory browsing and search, a listing's detail page and saving, and an accessibility audit of the home screen, menu, cards, directory, listing detail and saved listings. XCUITest still lists SwiftUI elements that are hidden from accessibility, so it cannot confirm the top bar is hidden behind the menu or where VoiceOver focus lands. Check both with VoiceOver on a device.
 
 ## Omitted
 
