@@ -14,6 +14,13 @@ final class LocationTests: AppTestCase {
         super.setUp()
     }
 
+    func testDirectionsOpenMaps() {
+        openDirectory()
+        app.buttons["Forno Flatbread Co."].tap()
+        element(containing: "Directions to Forno Flatbread Co.").tap()
+        XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.Maps").wait(for: .runningForeground, timeout: 15))
+    }
+
     func testSortingByDistanceAsksThenShowsNearestFirst() throws {
         openDirectory()
         let sort = app.buttons["Sort by distance from me"]

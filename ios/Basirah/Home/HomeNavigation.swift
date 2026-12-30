@@ -56,7 +56,7 @@ struct HomeActions: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            card(.resources, icon: "lifepreserver", title: "Find Support",
+            card(.resources, icon: "lifepreserver", title: "Community Directory",
                  description: "Muslim-owned and halal businesses, health and legal services in Edmonton.",
                  action: "Open directory")
             if features.reporting {

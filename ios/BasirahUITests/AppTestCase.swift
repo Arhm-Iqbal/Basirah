@@ -24,9 +24,16 @@ class AppTestCase: XCTestCase {
         XCTAssertTrue(issues.isEmpty, "\(screen): \(issues.sorted().joined(separator: "; "))")
     }
 
+    // Text that has scrolled under the top bar is faded out by the system, so its contrast there
+    // says nothing about how it reads on the page.
     private func auditIssues() throws -> Set<String> {
         var issues: Set<String> = []
+        let bar = app.navigationBars.firstMatch
+        let barBottom = bar.exists ? bar.frame.maxY : 0
         try app.performAccessibilityAudit { issue in
+            if issue.auditType == .contrast, let element = issue.element, element.frame.minY < barBottom {
+                return true
+            }
             issues.insert("\(issue.compactDescription) [\(issue.element?.description ?? "no element")]")
             return true
         }
@@ -42,13 +49,13 @@ class AppTestCase: XCTestCase {
     }
 
     func openCards() {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Show support")).firstMatch.tap()
-        XCTAssertTrue(app.buttons["Find Support"].wait(for: \.isHittable, toEqual: true, timeout: 3))
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Show ")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["Community Directory"].wait(for: \.isHittable, toEqual: true, timeout: 3))
     }
 
     func openDirectory() {
         openCards()
-        app.buttons["Find Support"].tap()
+        app.buttons["Community Directory"].tap()
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
     }
 

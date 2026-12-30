@@ -32,6 +32,16 @@ final class DirectoryTests: XCTestCase {
                        "Halal-certified bakery")
     }
 
+    func testDirectionsNeedAPlacedStreetAddress() throws {
+        let placed = try decode(
+            #"{"name":"A","category":"Bakery","basis":"b","address":"3418 99 St NW, Edmonton, AB","latitude":53.46,"longitude":-113.48}"#
+        )
+        XCTAssertEqual(placed.directionsURL?.absoluteString,
+                       "https://maps.apple.com/?daddr=3418%2099%20St%20NW,%20Edmonton,%20AB")
+        XCTAssertNil(try decode(#"{"name":"A","category":"Bakery","basis":"b","address":"Edmonton, AB"}"#).directionsURL)
+        XCTAssertNil(try decode(#"{"name":"A","category":"Bakery","basis":"b"}"#).directionsURL)
+    }
+
     func testOptionsStartWithAllAndAddUpForBusinesses() {
         for category in DirectoryCategory.allCases {
             let options = directory.options(for: category)

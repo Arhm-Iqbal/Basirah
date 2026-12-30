@@ -53,6 +53,10 @@ struct DirectoryDetailView: View {
                 if let address = business.address {
                     field("Address", address)
                 }
+                if let directions = business.directionsURL {
+                    ContactLink(text: "Directions", address: directions.absoluteString)
+                        .accessibilityLabel("Directions to \(business.name)")
+                }
                 if let website = business.website {
                     link("Website", text: website.strippingScheme, address: website)
                 }

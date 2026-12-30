@@ -17,6 +17,14 @@ struct DirectoryBusiness: Decodable, Identifiable, Hashable {
         return CLLocation(latitude: latitude, longitude: longitude)
     }
 
+    // Only a listing that could be placed on the map has an address Maps can route to.
+    var directionsURL: URL? {
+        guard let address, location != nil else { return nil }
+        var link = URLComponents(string: "https://maps.apple.com/")
+        link?.queryItems = [URLQueryItem(name: "daddr", value: address)]
+        return link?.url
+    }
+
     // Categories are written "Type - Subtype" or "Type / Subtype"; people browse by the first part.
     var type: String {
         let end = category.range(of: #"\s+[-/]\s+"#, options: .regularExpression)?.lowerBound
