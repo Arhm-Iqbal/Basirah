@@ -7,12 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		17F1CB23630985668D803F65 /* DirectoryData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0D5528C0DFE2C0E40EC751 /* DirectoryData.swift */; };
 		2193F8803519730245DFFC2A /* HomeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EEB32A615C8C41B17801C89 /* HomeTests.swift */; };
 		4351E52E93F6DEBB7F9CC2E3 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 51C2CF6A5E412FF743DA956F /* AppIcon.icon */; };
 		498F2797AF319D1D7B95216A /* CreatoDisplay-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 82633E6F85B87C5AC0906CF6 /* CreatoDisplay-Bold.otf */; };
 		5FADC7EFF9E0EE9CE0B7589A /* SIL OPEN FONT LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9282671E4ACECD457D0FB720 /* SIL OPEN FONT LICENSE.txt */; };
+		75CD4142357A6C56D3C9671F /* DirectoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3A7AFED9011E440FEFA500 /* DirectoryView.swift */; };
 		7C4C8B5474016B60D2C032DB /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08181C62AEDA478824B49F32 /* HomeView.swift */; };
 		A3F2E13673031F815EB30FD6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DFB0E7B6A97188D2DE36CD26 /* Assets.xcassets */; };
+		AABFFF46A05298F8BB79EFBD /* directory.json in Resources */ = {isa = PBXBuildFile; fileRef = 7DF0DB1A0C4D3E41994F663F /* directory.json */; };
 		C495E70A2E24CFE341626D3B /* Destination.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC6D19E52DE8EB9288C1DCA /* Destination.swift */; };
 		D6165B4974A5D7ED6B3FAED5 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1162D2E41EB4145895C843 /* Brand.swift */; };
 		DE972D8B8E8B28811799CD5E /* BasirahApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73930EE2EEC3131574D73BA0 /* BasirahApp.swift */; };
@@ -31,14 +34,17 @@
 
 /* Begin PBXFileReference section */
 		08181C62AEDA478824B49F32 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		2B3A7AFED9011E440FEFA500 /* DirectoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryView.swift; sourceTree = "<group>"; };
 		2E3C6D630A4A90EC784AC76D /* HomeNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeNavigation.swift; sourceTree = "<group>"; };
 		2EEB32A615C8C41B17801C89 /* HomeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTests.swift; sourceTree = "<group>"; };
 		3641DD7F784C7A8C71327840 /* BasirahUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BasirahUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		51C2CF6A5E412FF743DA956F /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		73930EE2EEC3131574D73BA0 /* BasirahApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasirahApp.swift; sourceTree = "<group>"; };
+		7DF0DB1A0C4D3E41994F663F /* directory.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = directory.json; sourceTree = "<group>"; };
 		82633E6F85B87C5AC0906CF6 /* CreatoDisplay-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CreatoDisplay-Bold.otf"; sourceTree = "<group>"; };
 		9282671E4ACECD457D0FB720 /* SIL OPEN FONT LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SIL OPEN FONT LICENSE.txt"; sourceTree = "<group>"; };
 		9F1162D2E41EB4145895C843 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		BB0D5528C0DFE2C0E40EC751 /* DirectoryData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryData.swift; sourceTree = "<group>"; };
 		BD2D01EFD35D233A2AC20E49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DFB0E7B6A97188D2DE36CD26 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E1DA016F6C0C3D1223EF3EFC /* Basirah.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Basirah.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -46,6 +52,16 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		42CF54C16B1DCD0F46882F64 /* Directory */ = {
+			isa = PBXGroup;
+			children = (
+				7DF0DB1A0C4D3E41994F663F /* directory.json */,
+				BB0D5528C0DFE2C0E40EC751 /* DirectoryData.swift */,
+				2B3A7AFED9011E440FEFA500 /* DirectoryView.swift */,
+			);
+			path = Directory;
+			sourceTree = "<group>";
+		};
 		7A28C4545CA1439B9B5EC866 /* BasirahUITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -92,6 +108,7 @@
 				2E3C6D630A4A90EC784AC76D /* HomeNavigation.swift */,
 				08181C62AEDA478824B49F32 /* HomeView.swift */,
 				BD2D01EFD35D233A2AC20E49 /* Info.plist */,
+				42CF54C16B1DCD0F46882F64 /* Directory */,
 				A5029FB2C23891DFC2978E79 /* Fonts */,
 			);
 			path = Basirah;
@@ -179,6 +196,7 @@
 				A3F2E13673031F815EB30FD6 /* Assets.xcassets in Resources */,
 				498F2797AF319D1D7B95216A /* CreatoDisplay-Bold.otf in Resources */,
 				5FADC7EFF9E0EE9CE0B7589A /* SIL OPEN FONT LICENSE.txt in Resources */,
+				AABFFF46A05298F8BB79EFBD /* directory.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -200,6 +218,8 @@
 				DE972D8B8E8B28811799CD5E /* BasirahApp.swift in Sources */,
 				D6165B4974A5D7ED6B3FAED5 /* Brand.swift in Sources */,
 				C495E70A2E24CFE341626D3B /* Destination.swift in Sources */,
+				17F1CB23630985668D803F65 /* DirectoryData.swift in Sources */,
+				75CD4142357A6C56D3C9671F /* DirectoryView.swift in Sources */,
 				E7FA5E21378B12369233CA11 /* HomeNavigation.swift in Sources */,
 				7C4C8B5474016B60D2C032DB /* HomeView.swift in Sources */,
 			);

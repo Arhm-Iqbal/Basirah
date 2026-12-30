@@ -7,7 +7,11 @@ struct BasirahApp: App {
             NavigationStack {
                 HomeView()
                     .navigationDestination(for: Destination.self) { destination in
-                        DestinationPreview(destination: destination)
+                        if destination == .resources {
+                            DirectoryView()
+                        } else {
+                            DestinationPreview(destination: destination)
+                        }
                     }
             }
             .tint(Brand.teal)

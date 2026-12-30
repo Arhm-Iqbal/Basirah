@@ -22,7 +22,7 @@ enum Destination: String, Hashable {
     var message: String {
         switch self {
         case .resources:
-            "The Edmonton directory covers Muslim-owned and halal businesses, health professionals, and lawyers. Listings aren’t available in this preview."
+            "Muslim-owned and halal businesses, health professionals, and lawyers in Edmonton."
         case .report:
             "This preview can’t take or submit a report. If you are in immediate danger, contact your local emergency services."
         case .login:
@@ -30,7 +30,7 @@ enum Destination: String, Hashable {
         case .signup:
             "Account creation is unavailable in this preview."
         case .privacy:
-            "This preview works offline. It doesn’t collect incident details, credentials, or your location."
+            "This preview works offline. It doesn’t collect incident details, credentials, your location, or what you search for in the directory. Website and email links open in other apps."
         }
     }
 }

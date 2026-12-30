@@ -4,6 +4,7 @@ enum Brand {
     static let rust = Color(red: 148/255, green: 33/255, blue: 6/255)
     static let teal = Color(red: 4/255, green: 51/255, blue: 52/255)
     static let cream = Color(red: 236/255, green: 232/255, blue: 217/255)
+    static let muted = teal.opacity(0.7)
 
     static func display(_ size: CGFloat) -> Font {
         .custom("CreatoDisplay-Bold", size: size, relativeTo: .title2)

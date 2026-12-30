@@ -27,7 +27,7 @@ final class HomeTests: XCTestCase {
             if link == "Resources" { capture("Menu") }
             app.buttons[link].tap()
             XCTAssertTrue(app.staticTexts[heading].waitForExistence(timeout: 3))
-            XCTAssertFalse(app.textFields.firstMatch.exists)
+            XCTAssertEqual(app.textFields.firstMatch.exists, link == "Resources")
             XCTAssertFalse(app.secureTextFields.firstMatch.exists)
             app.navigationBars.buttons.firstMatch.tap()
             XCTAssertTrue(app.buttons["Open menu"].waitForExistence(timeout: 3))
@@ -47,7 +47,7 @@ final class HomeTests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         app.buttons["Find Support"].tap()
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
-        capture("Directory preview")
+        capture("Directory")
         app.navigationBars.buttons.firstMatch.tap()
         app.swipeUp()
         capture("Footer")
@@ -59,6 +59,35 @@ final class HomeTests: XCTestCase {
         XCTAssertTrue(app.buttons["Show report and support options"].wait(
             for: \.isHittable, toEqual: true, timeout: 3
         ))
+    }
+
+    func testDirectoryBrowseAndSearch() {
+        app.buttons["Show report and support options"].tap()
+        XCTAssertTrue(app.buttons["Find Support"].wait(for: \.isHittable, toEqual: true, timeout: 3))
+        app.buttons["Find Support"].tap()
+        XCTAssertTrue(app.staticTexts["Businesses"].waitForExistence(timeout: 3))
+        XCTAssertTrue(text(containing: "entries, compiled").exists)
+        XCTAssertTrue(text(containing: "not the same as confirmed Muslim ownership").exists)
+        XCTAssertFalse(app.buttons["Explore mosques"].exists)
+
+        app.buttons["Lawyers"].tap()
+        XCTAssertTrue(app.staticTexts["Lawyers"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Lawyers"].isSelected)
+        XCTAssertTrue(text(containing: "No entry was inferred from a person").exists)
+        capture("Directory lawyers")
+
+        let search = app.textFields.firstMatch
+        search.tap()
+        search.typeText("cedar")
+        XCTAssertTrue(app.staticTexts["Search results"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Cedar Sweets (North)"].exists)
+        XCTAssertFalse(app.buttons["Lawyers"].exists)
+        capture("Directory search")
+
+        app.buttons["Clear search"].tap()
+        search.tap()
+        search.typeText("zzzz")
+        XCTAssertTrue(app.staticTexts["No resources match that search."].waitForExistence(timeout: 3))
     }
 
     func testAccessibilityAudit() throws {
@@ -74,7 +103,7 @@ final class HomeTests: XCTestCase {
         try audit("Cards")
         app.buttons["Find Support"].tap()
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
-        try audit("Directory placeholder")
+        try audit("Directory")
     }
 
     private func audit(_ screen: String) throws {
@@ -84,6 +113,10 @@ final class HomeTests: XCTestCase {
             return true
         }
         XCTAssertTrue(issues.isEmpty, "\(screen): \(issues.joined(separator: "; "))")
+    }
+
+    private func text(containing fragment: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", fragment)).firstMatch
     }
 
     private func openMenu() {
