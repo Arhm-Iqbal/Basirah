@@ -35,8 +35,8 @@ struct HomeMenu: View {
                             .contentShape(Rectangle())
                     }
                 }
-                NavigationLink(value: Destination.report) {
-                    Text("Report an incident").primaryAction()
+                NavigationLink(value: Destination.resources) {
+                    Text("Find support").primaryAction()
                 }
                 .padding(.top, 12)
             }
@@ -55,12 +55,12 @@ struct HomeMenu: View {
 struct HomeActions: View {
     var body: some View {
         VStack(spacing: 24) {
-            card(.report, icon: "exclamationmark.shield", title: "Report an Incident",
-                 description: "Document online or in-person Islamophobia, threats, discrimination, harassment, or other safety concerns.",
-                 action: "Make a report")
             card(.resources, icon: "lifepreserver", title: "Find Support",
                  description: "Browse the Edmonton directory of Muslim-owned and halal businesses, health professionals, and lawyers.",
                  action: "Find support")
+            card(.report, icon: "exclamationmark.shield", title: "Report an Incident",
+                 description: "Document online or in-person Islamophobia, threats, discrimination, harassment, or other safety concerns.",
+                 action: "Make a report")
         }
         .frame(maxWidth: 560)
         .padding(.horizontal, 16)

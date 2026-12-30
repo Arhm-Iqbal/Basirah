@@ -7,7 +7,7 @@ struct SavedListingsView: View {
 
     var body: some View {
         let entries = directory?.entries.filter(saved.contains) ?? []
-        DirectoryPage {
+        Page {
             Text("Saved listings")
                 .font(Brand.display(30))
                 .tracking(-0.8)

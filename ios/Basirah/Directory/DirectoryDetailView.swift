@@ -9,7 +9,7 @@ struct DirectoryDetailView: View {
     private let directory = CommunityDirectory.bundled
 
     var body: some View {
-        DirectoryPage {
+        Page {
             VStack(alignment: .leading, spacing: 8) {
                 Text(entry.name)
                     .font(Brand.display(28))

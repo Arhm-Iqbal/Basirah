@@ -9,13 +9,13 @@ struct DirectoryView: View {
     private let directory = CommunityDirectory.bundled
 
     var body: some View {
-        DirectoryPage {
+        Page {
             Wordmark(height: 44)
             Text(Destination.resources.title)
                 .font(Brand.display(30))
                 .tracking(-0.8)
                 .accessibilityAddTraits(.isHeader)
-            Text(Destination.resources.message)
+            Text("Muslim-owned and halal businesses, health professionals, and lawyers in Edmonton.")
                 .lineSpacing(5)
                 .foregroundStyle(Brand.muted)
             if let directory {

@@ -9,10 +9,12 @@ struct BasirahApp: App {
             NavigationStack {
                 HomeView()
                     .navigationDestination(for: Destination.self) { destination in
-                        if destination == .resources {
-                            DirectoryView()
-                        } else {
-                            DestinationPreview(destination: destination)
+                        switch destination {
+                        case .resources: DirectoryView()
+                        case .report: ReportView()
+                        case .login: AuthView(mode: .login)
+                        case .signup: AuthView(mode: .signup)
+                        case .privacy: PrivacyView()
                         }
                     }
                     .navigationDestination(for: DirectoryRoute.self) { route in

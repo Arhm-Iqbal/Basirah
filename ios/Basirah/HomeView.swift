@@ -141,7 +141,7 @@ private struct Hero: View {
                     .contentShape(Rectangle())
             }
             .padding(.bottom, 12)
-            .accessibilityLabel("Show report and support options")
+            .accessibilityLabel("Show support and report options")
         }
         .frame(maxWidth: .infinity)
     }

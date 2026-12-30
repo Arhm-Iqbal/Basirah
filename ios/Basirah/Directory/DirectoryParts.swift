@@ -1,26 +1,5 @@
 import SwiftUI
 
-struct DirectoryPage<Content: View>: View {
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        ScrollView {
-            // Not lazy: a lazy stack drops cards from the accessibility tree when larger text
-            // pushes them off screen.
-            VStack(alignment: .leading, spacing: 16, content: content)
-                .frame(maxWidth: 560, alignment: .leading)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 24)
-                .frame(maxWidth: .infinity)
-        }
-        .scrollDismissesKeyboard(.immediately)
-        .background(PageBackground().ignoresSafeArea())
-        .foregroundStyle(Brand.teal)
-        .tint(Brand.rust)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct EntryCard: View {
     let entry: DirectoryEntry
 
@@ -148,23 +127,5 @@ struct CorrectionLink: View {
 extension String {
     var strippingScheme: String {
         replacingOccurrences(of: #"^https?://|/$"#, with: "", options: .regularExpression)
-    }
-}
-
-extension View {
-    func surface() -> some View {
-        frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(.white, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Brand.teal.opacity(0.2)))
-    }
-
-    func choice(selected: Bool, minHeight: CGFloat = 44) -> some View {
-        font(.subheadline.weight(.semibold))
-            .padding(8)
-            .frame(maxWidth: .infinity, minHeight: minHeight)
-            .foregroundStyle(selected ? Color.white : Brand.teal)
-            .background(selected ? Brand.teal : Color.white, in: RoundedRectangle(cornerRadius: 6))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Brand.teal.opacity(0.3)))
     }
 }
