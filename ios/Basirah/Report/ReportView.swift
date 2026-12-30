@@ -49,7 +49,7 @@ struct ReportView: View {
             Button("Discard report", role: .destructive) { dismiss() }
             Button("Keep writing", role: .cancel) {}
         } message: {
-            Text("Nothing has been sent. Your answers will be cleared.")
+            Text("Your answers will be cleared.")
         }
     }
 
@@ -61,10 +61,10 @@ struct ReportView: View {
         Wordmark(height: 44)
         PageTitle(text: Destination.report.title)
             .accessibilityFocused($headingFocused)
-        Notice(text: "In immediate danger? Call 911. This form is for documentation, not emergency response.",
+        Notice(text: "In immediate danger? Call 911.",
                kind: .urgent)
-        Notice(text: "Sending isn’t available in this preview. You can go through the whole form, and nothing you enter leaves this device.")
-        Text("Reports are anonymous. The form doesn’t ask for your name, email or contact details.")
+        Notice(text: "Preview only. Nothing you enter is sent.")
+        Text("Anonymous. No name or contact details asked.")
             .font(.subheadline)
             .foregroundStyle(Brand.muted)
 

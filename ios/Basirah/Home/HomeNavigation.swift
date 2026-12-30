@@ -38,10 +38,6 @@ struct HomeMenu: View {
                             .contentShape(Rectangle())
                     }
                 }
-                NavigationLink(value: Destination.resources) {
-                    Text("Find support").primaryAction()
-                }
-                .padding(.top, 12)
             }
             .padding(20)
         }
@@ -61,11 +57,11 @@ struct HomeActions: View {
     var body: some View {
         VStack(spacing: 24) {
             card(.resources, icon: "lifepreserver", title: "Find Support",
-                 description: "Browse the Edmonton directory of Muslim-owned and halal businesses, and health and legal services.",
-                 action: "Find support")
+                 description: "Muslim-owned and halal businesses, health and legal services in Edmonton.",
+                 action: "Open directory")
             if features.reporting {
                 card(.report, icon: "exclamationmark.shield", title: "Report an Incident",
-                     description: "Document online or in-person Islamophobia, threats, discrimination, harassment, or other safety concerns.",
+                     description: "Document Islamophobia, threats or harassment, online or in person.",
                      action: "Make a report")
             }
         }
@@ -125,7 +121,7 @@ struct HomeFooter<Logo: View>: View {
             logo()
             row { links }
             Divider().overlay(.white.opacity(0.1))
-            Text("Basirah does not replace emergency services. If you are in immediate danger, contact your local emergency services.")
+            Text("Basirah is not an emergency service. In danger, call 911.")
                 .font(.subheadline)
                 .lineSpacing(5)
                 .foregroundStyle(Brand.cream.opacity(0.75))

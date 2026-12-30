@@ -33,13 +33,13 @@ struct PrivacyView: View {
             Wordmark(height: 44)
             PageTitle(text: Destination.privacy.title)
             Group {
-                Text("This app works offline. Basirah doesn’t collect or receive any information about you.")
+                Text("Basirah works offline and collects nothing about you.")
                 if features.reporting || features.accounts {
-                    Text("Reporting and accounts aren’t connected yet. What you type in those forms stays on that screen and is cleared when you leave it.")
+                    Text("Reporting and accounts aren’t connected. What you type is cleared when you leave the screen.")
                 }
-                Text("If you sort the directory by distance, your location is used on this device to work out how far each listing is. It isn’t saved or sent anywhere.")
-                Text("What you search for isn’t recorded. Listings you save are kept on this device, aren’t sent to Basirah, and are included in your device’s backups.")
-                Text("Website and email links open in other apps, which have their own privacy practices.")
+                Text("Your location is used only on this device, to sort by distance. It isn’t stored or sent.")
+                Text("Saved listings stay on this device and in its backups. Searches aren’t recorded.")
+                Text("Links open in other apps, which have their own privacy practices.")
             }
             .lineSpacing(5)
             .foregroundStyle(Brand.teal.opacity(0.8))

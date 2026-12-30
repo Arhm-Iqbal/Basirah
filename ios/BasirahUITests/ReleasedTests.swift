@@ -7,7 +7,6 @@ final class ReleasedTests: AppTestCase {
         XCTAssertTrue(app.staticTexts["Report. Connect. Protect."].waitForExistence(timeout: 5))
         openMenu()
         XCTAssertTrue(app.buttons["Resources"].exists)
-        XCTAssertTrue(app.buttons["Find support"].exists)
         for hidden in ["Report", "Log in", "Sign up"] {
             XCTAssertFalse(app.buttons[hidden].exists, hidden)
         }

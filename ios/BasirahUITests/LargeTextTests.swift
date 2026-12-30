@@ -15,7 +15,7 @@ final class LargeTextTests: AppTestCase {
         XCTAssertTrue(app.staticTexts["Community directory"].waitForExistence(timeout: 3))
         capture("Largest directory")
         app.buttons["Legal"].tap()
-        XCTAssertTrue(app.staticTexts["Legal services"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["3 listings"].waitForExistence(timeout: 3))
         app.buttons["Businesses"].tap()
         app.buttons["Forno Flatbread Co."].tap()
         XCTAssertTrue(app.staticTexts["Why it’s listed"].waitForExistence(timeout: 3))

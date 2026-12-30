@@ -12,13 +12,13 @@ struct SavedListingsView: View {
                 .font(Brand.display(30))
                 .tracking(-0.8)
                 .accessibilityAddTraits(.isHeader)
-            Text("Kept on this device and not sent to Basirah.")
+            Text("On this device only.")
                 .foregroundStyle(Brand.muted)
             if entries.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Nothing saved yet.")
                         .font(.headline)
-                    Text("Tap the bookmark on a listing to keep it here.")
+                    Text("Tap a listing’s bookmark to save it.")
                         .font(.subheadline)
                         .foregroundStyle(Brand.muted)
                 }

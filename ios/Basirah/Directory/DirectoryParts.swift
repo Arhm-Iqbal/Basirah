@@ -44,18 +44,6 @@ struct EntryCard: View {
                                 .font(.subheadline)
                         }
                     }
-                    Text(entry.basis)
-                        .font(.footnote)
-                        .foregroundStyle(Brand.muted)
-                    HStack(spacing: 4) {
-                        Text("Details")
-                        Image(systemName: "chevron.right")
-                            .imageScale(.small)
-                            .accessibilityHidden(true)
-                    }
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Brand.rust)
-                    .padding(.top, 4)
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,6 +57,13 @@ struct EntryCard: View {
             SaveButton(entry: entry)
                 .padding(.top, -10)
                 .padding(.trailing, -10)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Brand.muted)
+                .padding(.trailing, 4)
+                .accessibilityHidden(true)
         }
         .surface()
     }
@@ -128,13 +123,8 @@ struct ContactLink: View {
 
 struct CorrectionLink: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Spotted a listing that needs correcting?")
-                .font(.subheadline)
-                .foregroundStyle(Brand.muted)
-            ContactLink(text: "Email a correction", address: "mailto:contact@basirah.ca")
-        }
-        .padding(.top, 8)
+        ContactLink(text: "Suggest a correction", address: "mailto:contact@basirah.ca")
+            .padding(.top, 8)
     }
 }
 

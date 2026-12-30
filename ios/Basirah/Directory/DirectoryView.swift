@@ -9,15 +9,19 @@ struct DirectoryView: View {
 
     private let directory = CommunityDirectory.bundled
 
+    // A filter over a handful of listings is more to read than the listings themselves.
+    private static let fewestListingsWorthFiltering = 8
+
+    private var row: AnyLayout {
+        typeSize > .large ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+    }
+
     var body: some View {
         Page {
             Wordmark(height: 44)
             PageTitle(text: Destination.resources.title)
-            Text("Muslim-owned and halal businesses, and health and legal services in Edmonton.")
-                .lineSpacing(5)
-                .foregroundStyle(Brand.muted)
             if let directory {
-                searchField
+                searchBox
                 if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     browse(directory)
                 } else {
@@ -38,16 +42,6 @@ struct DirectoryView: View {
             }
         }
         .task { location.resume() }
-    }
-
-    private var searchField: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Search by name, service or area")
-                .font(.footnote)
-                .foregroundStyle(Brand.muted)
-                .accessibilityHidden(true)
-            searchBox
-        }
     }
 
     private var searchBox: some View {
@@ -94,82 +88,76 @@ struct DirectoryView: View {
         }
     }
 
-    private func filterMenu(_ directory: CommunityDirectory) -> some View {
-        let options = directory.options(for: category)
-        let current = options.first { $0.label == filter }?.title ?? filter
-        return VStack(alignment: .leading, spacing: 6) {
-            Text(category.filterLabel)
-                .font(.footnote)
-                .foregroundStyle(Brand.muted)
-                .accessibilityHidden(true)
-            Menu {
-                Picker(category.filterLabel, selection: $filter) {
-                    ForEach(options) { option in
-                        Text(option.title).tag(option.label)
-                    }
+    private func filterMenu(_ options: [DirectoryOption]) -> some View {
+        let current = filter == CommunityDirectory.all ? "All types" : filter
+        return Menu {
+            Picker(category.filterLabel, selection: $filter) {
+                ForEach(options) { option in
+                    Text(option.title).tag(option.label)
                 }
-            } label: {
-                HStack(spacing: 8) {
-                    Text(current)
-                        .multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.up.chevron.down")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Brand.muted)
-                        .accessibilityHidden(true)
-                }
-                .foregroundStyle(Brand.teal)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                .background(.white, in: RoundedRectangle(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Brand.teal.opacity(0.3)))
-                .contentShape(Rectangle())
             }
-            .accessibilityLabel(category.filterLabel)
-            .accessibilityValue(current)
+        } label: {
+            HStack(spacing: 8) {
+                Text(current)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.muted)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(Brand.teal)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Brand.teal.opacity(0.3)))
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(category.filterLabel)
+        .accessibilityValue(current)
+    }
+
+    private var nearestButton: some View {
+        let on = location.isOn
+        return Button {
+            if on {
+                location.stop()
+            } else {
+                location.locate()
+            }
+        } label: {
+            Label("Nearest", systemImage: on ? "location.fill" : "location")
+                .padding(.horizontal, 8)
+                .choice(selected: on, minHeight: 48)
+                .fixedSize(horizontal: typeSize <= .large, vertical: false)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Sort by distance from me")
+        .accessibilityInputLabels(["Nearest", "Sort by distance from me"])
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    @ViewBuilder private var locationNote: some View {
+        switch location.status {
+        case .off, .located:
+            EmptyView()
+        case .asking, .locating:
+            note("Finding your location…")
+        case .denied:
+            VStack(alignment: .leading, spacing: 0) {
+                note("Location is off for Basirah.")
+                ContactLink(text: "Open Settings", address: UIApplication.openSettingsURLString)
+            }
+        case .failed:
+            note("Couldn’t find your location. Try again.")
         }
     }
 
-    private var nearby: some View {
-        let on = location.isOn
-        return VStack(alignment: .leading, spacing: 6) {
-            Button {
-                if on {
-                    location.stop()
-                } else {
-                    location.locate()
-                }
-            } label: {
-                Label(on ? "Nearest first" : "Sort by distance from me",
-                      systemImage: on ? "location.fill" : "location")
-                    .choice(selected: on)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Sort by distance from me")
-            .accessibilityInputLabels(["Sort by distance from me", "Nearest first"])
-            .accessibilityAddTraits(on ? .isSelected : [])
-
-            Group {
-                switch location.status {
-                case .off:
-                    Text("Uses your location on this device only. It is never sent anywhere.")
-                case .asking, .locating:
-                    Text("Finding your location…")
-                case .located:
-                    Text("Distances are in a straight line from where you are. Listings without a street address come last.")
-                case .denied:
-                    Text("Location is turned off for Basirah. You can allow it in Settings.")
-                case .failed:
-                    Text("Your location couldn’t be found. Try again in a moment.")
-                }
-            }
+    private func note(_ text: String) -> some View {
+        Text(text)
             .font(.footnote)
             .foregroundStyle(Brand.muted)
-            if location.status == .denied {
-                ContactLink(text: "Open Settings", address: UIApplication.openSettingsURLString)
-            }
-        }
     }
 
     private func nearestFirst(_ businesses: [DirectoryBusiness]) -> [DirectoryBusiness] {
@@ -178,11 +166,23 @@ struct DirectoryView: View {
 
     @ViewBuilder
     private func browse(_ directory: CommunityDirectory) -> some View {
-        let row = typeSize > .large ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         row { categoryButtons }
-        filterMenu(directory)
-        if category == .businesses {
-            nearby
+
+        let options = directory.options(for: category)
+        let filterable = (options.first?.count ?? 0) >= Self.fewestListingsWorthFiltering
+        let sortable = category == .businesses
+        if filterable || sortable {
+            row {
+                if filterable {
+                    filterMenu(options)
+                }
+                if sortable {
+                    nearestButton
+                }
+            }
+        }
+        if sortable {
+            locationNote
         }
 
         let entries: [DirectoryEntry] = category == .businesses
@@ -190,44 +190,22 @@ struct DirectoryView: View {
             : directory.professionals(in: category, facet: filter).map { .professional($0, category) }
         let total = entries.count
 
-        VStack(alignment: .leading, spacing: 8) {
-            Text(category.title)
-                .font(Brand.display(22))
-                .tracking(-0.5)
-                .foregroundStyle(Brand.teal)
-                .accessibilityAddTraits(.isHeader)
-            Text("\(total) \(total == 1 ? "entry" : "entries"), compiled \(directory.compiled) from public sources.")
-            Text(directory.notice(for: category))
-        }
-        .font(.footnote)
-        .foregroundStyle(Brand.muted)
-        .padding(.top, 8)
+        note("\(total) \(total == 1 ? "listing" : "listings")")
+            .padding(.top, 8)
+            .accessibilityAddTraits(.isHeader)
 
         ForEach(entries) { EntryCard(entry: $0) }
     }
 
     @ViewBuilder
     private func results(_ matches: DirectoryMatches) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Search results")
-                .font(Brand.display(22))
-                .tracking(-0.5)
-                .accessibilityAddTraits(.isHeader)
-            Text("\(matches.total) \(matches.total == 1 ? "match" : "matches") across the full directory")
-                .font(.footnote)
-                .foregroundStyle(Brand.muted)
-        }
-        .padding(.top, 8)
+        note("\(matches.total) \(matches.total == 1 ? "match" : "matches")")
+            .padding(.top, 8)
+            .accessibilityAddTraits(.isHeader)
 
         if matches.total == 0 {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("No resources match that search.")
-                    .font(.headline)
-                Text("Try a broader service, profession, business type, or neighbourhood.")
-                    .font(.subheadline)
-                    .foregroundStyle(Brand.muted)
-            }
-            .surface()
+            Text("Try a service, business type or neighbourhood.")
+                .surface()
         }
         group(.businesses, count: matches.businesses.count)
         ForEach(nearestFirst(matches.businesses)) { EntryCard(entry: .business($0)) }

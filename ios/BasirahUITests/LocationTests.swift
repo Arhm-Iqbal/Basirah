@@ -44,7 +44,7 @@ final class LocationTests: AppTestCase {
         XCTAssertTrue(decline.waitForExistence(timeout: 5))
         decline.tap()
 
-        XCTAssertTrue(text(containing: "Location is turned off").waitForExistence(timeout: 5))
+        XCTAssertTrue(text(containing: "Location is off").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Open Settings"].exists)
         XCTAssertFalse(app.buttons["Sort by distance from me"].isSelected)
         XCTAssertFalse(measuredCards.firstMatch.exists)

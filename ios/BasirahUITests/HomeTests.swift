@@ -11,8 +11,7 @@ final class HomeTests: AppTestCase {
             ("Resources", "Community directory"),
             ("Report", "Report an incident"),
             ("Log in", "Log in"),
-            ("Sign up", "Create an account"),
-            ("Find support", "Community directory")
+            ("Sign up", "Create an account")
         ] {
             openMenu()
             XCTAssertFalse(app.buttons["Community"].exists)
@@ -54,31 +53,32 @@ final class HomeTests: AppTestCase {
     func testDirectoryBrowseAndSearch() {
         openCards()
         app.buttons["Find Support"].tap()
-        XCTAssertTrue(app.staticTexts["Businesses"].waitForExistence(timeout: 3))
-        XCTAssertTrue(text(containing: "58 entries, compiled").exists)
+        XCTAssertTrue(app.staticTexts["58 listings"].waitForExistence(timeout: 3))
 
         let filter = app.buttons["Business type"]
-        XCTAssertEqual(filter.value as? String, "All (58)")
+        XCTAssertEqual(filter.value as? String, "All types")
         filter.tap()
         app.buttons["Bakery (4)"].tap()
-        XCTAssertTrue(text(containing: "4 entries, compiled").waitForExistence(timeout: 3))
-        XCTAssertEqual(filter.value as? String, "Bakery (4)")
+        XCTAssertTrue(app.staticTexts["4 listings"].waitForExistence(timeout: 3))
+        XCTAssertEqual(filter.value as? String, "Bakery")
         XCTAssertFalse(app.buttons["Sort by distance from me"].isSelected)
-        XCTAssertTrue(text(containing: "not the same as confirmed Muslim ownership").exists)
         XCTAssertFalse(app.buttons["Explore mosques"].exists)
 
         app.buttons["Legal"].tap()
-        XCTAssertTrue(app.staticTexts["Legal services"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["3 listings"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["Legal"].isSelected)
-        XCTAssertTrue(text(containing: "3 entries, compiled").exists)
-        XCTAssertTrue(text(containing: "only once they have agreed").exists)
+        XCTAssertFalse(app.buttons["Practice area"].exists)
         XCTAssertFalse(app.buttons["Sort by distance from me"].exists)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Lawyers Association'")).firstMatch.tap()
+        XCTAssertTrue(text(containing: "only once they have agreed").waitForExistence(timeout: 3))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["3 listings"].waitForExistence(timeout: 3))
         capture("Directory lawyers")
 
         let search = app.textFields.firstMatch
         search.tap()
         search.typeText("cedar")
-        XCTAssertTrue(app.staticTexts["Search results"].waitForExistence(timeout: 3))
+        XCTAssertTrue(text(containing: "match").waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["Cedar Sweets (North)"].exists)
         XCTAssertFalse(app.buttons["Legal"].exists)
         capture("Directory search")
@@ -86,7 +86,8 @@ final class HomeTests: AppTestCase {
         app.buttons["Clear search"].tap()
         search.tap()
         search.typeText("zzzz")
-        XCTAssertTrue(app.staticTexts["No resources match that search."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["0 matches"].waitForExistence(timeout: 3))
+        XCTAssertTrue(text(containing: "Try a service").exists)
     }
 
     func testListingDetailAndSaved() {
@@ -97,6 +98,7 @@ final class HomeTests: AppTestCase {
 
         app.buttons["Forno Flatbread Co."].tap()
         XCTAssertTrue(app.staticTexts["Why it’s listed"].waitForExistence(timeout: 3))
+        XCTAssertTrue(text(containing: "not the same as confirmed Muslim ownership").exists)
         XCTAssertTrue(app.buttons["Share"].exists)
         app.buttons["Save listing"].tap()
         XCTAssertTrue(app.buttons["Remove from saved"].waitForExistence(timeout: 3))
@@ -217,7 +219,7 @@ final class HomeTests: AppTestCase {
         press("Next")
 
         XCTAssertTrue(app.staticTexts["Review"].waitForExistence(timeout: 3))
-        XCTAssertTrue(text(containing: "Sending isn’t available").exists)
+        XCTAssertTrue(text(containing: "Nothing was sent").exists)
         for value in ["Reddit", "A threat of harm", "https://x.com/a/status/1", "posted a threat"] {
             XCTAssertTrue(element(containing: value).exists, value)
         }
@@ -239,7 +241,7 @@ final class HomeTests: AppTestCase {
         openMenu()
         app.buttons["Log in"].tap()
         XCTAssertTrue(app.staticTexts["Log in"].waitForExistence(timeout: 3))
-        XCTAssertTrue(text(containing: "Accounts aren’t connected").exists)
+        XCTAssertTrue(text(containing: "Nothing you type is sent").exists)
         press("Log in")
         XCTAssertTrue(text(containing: "Enter your email address").waitForExistence(timeout: 3))
         XCTAssertTrue(text(containing: "Enter your password").exists)

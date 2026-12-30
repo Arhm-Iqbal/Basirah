@@ -13,7 +13,7 @@ struct ReportFields: View {
             choices("Where online did this happen?", ReportDraft.platforms, $draft.onlinePlatform,
                     field: .onlinePlatform)
             FormField(label: "What kind of online harm was it?",
-                      hint: "Choose every option that fits. You can pick “I am not sure”.",
+                      hint: "Choose all that fit.",
                       error: errors[.onlineHarm], isGroup: true) {
                 ChoiceGrid(options: ReportDraft.onlineHarmOptions, columns: 1,
                            isSelected: { draft.onlineHarms.contains($0) }) { harm in
@@ -36,9 +36,9 @@ struct ReportFields: View {
 
         case .peopleAndTiming:
             line("Who or what was targeted? (optional)", $draft.target,
-                 hint: "A person, a building, a gathering. Whatever you can say.")
+                 hint: "A person, building or gathering.")
             long("What did the person or people do? (optional)", $draft.responsibleParty,
-                 hint: "Describe what they did and said. Leave out how they looked, their background, or their faith. Basirah records behaviour, not appearance.")
+                 hint: "What they did and said. Leave out appearance, background and faith.")
             when("Date (optional)", add: "Add a date", remove: "Remove date", $draft.occurredOn,
                  showing: .date)
             when("Time (optional)", add: "Add a time", remove: "Remove time", $draft.occurredAt,
@@ -50,12 +50,12 @@ struct ReportFields: View {
 
         case .whatHappened:
             long("What happened?", $draft.description,
-                 hint: "What was said or done, and what happened just before and after. A few sentences is enough.",
+                 hint: "A few sentences is enough.",
                  field: .description, minHeight: 160)
             long("Anything else we should know? (optional)", $draft.otherDetails)
 
         case .review:
-            Notice(text: "Sending isn’t available in this preview. Nothing you entered has left this device, and it is cleared when you close the report.")
+            Notice(text: "Preview only. Nothing was sent, and closing clears your answers.")
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(draft.reviewRows) { row in
                     VStack(alignment: .leading, spacing: 2) {

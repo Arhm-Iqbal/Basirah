@@ -54,7 +54,7 @@ The geocoding script sends new street addresses to Apple's geocoder and saves th
 
 ### Using it
 
-Pick a category, narrow it by business type, discipline or practice area, or search across everything. The filters and search follow the same rules as `frontend/src/components/community-directory.tsx`. Each list shows when it was compiled and the notice about what an entry is evidenced by.
+Pick a category, narrow it by business type, discipline or practice area, or search across everything. The filters and search follow the same rules as `frontend/src/components/community-directory.tsx`. The filter is hidden for a category with fewer than eight listings. Each list shows only a count; what a listing is evidenced by, the halal-certification caveat and the compile date are on the listing's own page under "Why it's listed".
 
 Tapping a listing opens its detail page with contact details and why it is listed. Website and email links open in Safari and Mail. Addresses are plain text that can be copied, with no map or directions.
 
@@ -64,7 +64,7 @@ Adding a listing is left out because it needs a signed-in account. Corrections g
 
 ### Location
 
-"Sort by distance from me" on the business list puts the nearest listings first and shows how far each one is. The permission prompt appears when that button is first tapped, never at launch. The position is read once at city-block accuracy, held in memory for sorting, and never stored or sent. The choice to sort by distance is remembered, so the next visit sorts again without asking. If permission is refused, the list explains how to turn it on in Settings. Distances are straight-line.
+"Nearest" on the business list (read out as "Sort by distance from me") puts the nearest listings first and shows how far each one is. The permission prompt appears when that button is first tapped, never at launch. The position is read once at city-block accuracy, held in memory for sorting, and never stored or sent. The choice to sort by distance is remembered, so the next visit sorts again without asking. If permission is refused, the list explains how to turn it on in Settings. Distances are straight-line.
 
 ## Reporting (debug builds)
 

@@ -13,7 +13,7 @@ struct AuthView: View {
         Page {
             Wordmark(height: 44)
             PageTitle(text: (mode == .login ? Destination.login : .signup).title)
-            Notice(text: "Accounts aren’t connected in this preview. Nothing you type here is sent or saved.")
+            Notice(text: "Preview only. Nothing you type is sent or saved.")
 
             FormField(label: "Email", error: errors[.email]) {
                 TextField("Email", text: $email, prompt: Text(""))
@@ -75,7 +75,7 @@ struct AuthView: View {
 
     private var result: String {
         let outcome = mode == .login ? "you haven’t been signed in" : "no account was created"
-        return "This preview isn’t connected to accounts, so \(outcome). Your email and password were not sent or saved."
+        return "Accounts aren’t connected, so \(outcome). Nothing was sent or saved."
     }
 
     private func link(_ text: String) -> some View {
