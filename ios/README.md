@@ -22,7 +22,8 @@ Basirah/
   Shared/     brand colours and fonts, page container, form components
 BasirahTests/     unit tests for the rules and data
 BasirahUITests/   UI tests, accessibility audits, largest-text and release-build passes
-Scripts/          directory export and geocoding
+Scripts/          directory export, geocoding and App Store screenshots
+AppStore/         draft App Store listing and screenshots
 ```
 
 Screens read shared state from the SwiftUI environment: `SavedListings`, `LocationProvider` and `AppFeatures`. Validation and data rules live in plain types (`ReportDraft`, `AuthForm`, `CommunityDirectory`) with no SwiftUI in them, so the unit tests cover them directly.
@@ -91,7 +92,7 @@ XCUITest still lists SwiftUI elements that are hidden from accessibility, so it 
 ## Tests
 
 - **Unit tests** (`BasirahTests`): report validation and review rows, account checks, directory filters, search, unique ids, distance sorting, coordinates, saved listings and the feature switches.
-- **UI tests** (`BasirahUITests`): navigation, the directory, the report and account forms, an accessibility audit of each screen, sorting by distance with permission granted and refused, the release build's screens, and a pass through every screen at the largest text size.
+- **UI tests** (`BasirahUITests`): navigation, the directory, the report and account forms, an accessibility audit of each screen, sorting by distance with permission granted and refused, directions opening Maps, the release build's screens and a walk through them that takes the App Store screenshots, and a pass through every screen at the largest text size.
 
 The UI tests reset the app's location permission before each test, and set the simulator's location to downtown Edmonton.
 
@@ -102,7 +103,7 @@ The whole suite has passed on the smallest and largest screens iOS 26 runs on (i
 These need an Apple Developer account or a decision, and are not done:
 
 - **Bundle ID and signing.** `local.basirah.ios` is a placeholder and there is no signing team. Set both in `project.yml`, then run `xcodegen generate`.
-- **App Store Connect.** A privacy policy URL, a support URL, screenshots and the privacy "nutrition label" (the app collects no data).
+- **App Store Connect.** `AppStore/listing.md` is a draft of the listing text, privacy answers and review notes, and `AppStore/Screenshots/` holds the screenshots (`node Scripts/store-screenshots.mjs` regenerates them). A privacy policy URL that covers the app and a support URL still have to be published.
 - **Older iOS versions.** The deployment target is iOS 17, but only the iOS 26.5 simulator was available, so iOS 17 and 18 are untested.
 - **A real device.** VoiceOver, the share sheet, links opening Safari and Mail, and the location prompt have only been exercised in the simulator.
 - **The tagline.** "Report. Connect. Protect." stays on the home screen while reporting is switched off.
